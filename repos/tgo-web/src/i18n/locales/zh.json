@@ -542,6 +542,7 @@
       "baseUrl": "Base URL",
       "provider": {
         "openai": "OpenAI",
+        "openrouter": "OpenRouter",
         "azure": "Azure OpenAI",
         "qwen": "通义千问 (DashScope)",
         "moonshot": "月之暗面 (Kimi)",
