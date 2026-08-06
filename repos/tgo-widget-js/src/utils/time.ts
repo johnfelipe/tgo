@@ -1,3 +1,4 @@
+import i18n from '../i18n'
 export function formatMessageTime(input: number | Date): string {
   const msgDate = normalizeToDate(input)
   if (!msgDate) return ''
@@ -6,12 +7,12 @@ export function formatMessageTime(input: number | Date): string {
   const diff = now.getTime() - msgDate.getTime()
 
   // 1分钟内
-  if (diff < 60 * 1000) return '刚才'
+  if (diff < 60 * 1000) return i18n.t('time.justNow', '刚才')
 
   // 1小时内
   if (diff < 60 * 60 * 1000) {
     const minutes = Math.floor(diff / (60 * 1000))
-    return `${minutes}分钟前`
+    return i18n.t('time.minutesAgo', { count: minutes, defaultValue: '{{count}}分钟前' })
   }
 
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0, 0)
@@ -24,7 +25,7 @@ export function formatMessageTime(input: number | Date): string {
 
   // 昨天
   if (msgDate >= startOfYesterday) {
-    return `昨天 ${fmt(msgDate, 'HH:mm')}`
+    return i18n.t('time.yesterdayAt', { time: fmt(msgDate, 'HH:mm'), defaultValue: '昨天 {{time}}' })
   }
 
   // 7天内（不包含今天/昨天）
@@ -71,6 +72,6 @@ function fmt(d: Date, pattern: 'HH:mm' | 'MM-DD HH:mm' | 'YYYY-MM-DD HH:mm'): st
 
 function weekdayCN(d: Date): string {
   const w = d.getDay() // 0-6 (0: Sunday)
-  return ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][w]
+  return i18n.t(`time.weekdays.${w}`, ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'][w])
 }
 

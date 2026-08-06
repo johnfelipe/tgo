@@ -1,5 +1,6 @@
+import i18n from '../../i18n'
 export function formatFileSize(bytes: number): string {
-  if (!Number.isFinite(bytes) || bytes <= 0) return '未知大小'
+  if (!Number.isFinite(bytes) || bytes <= 0) return i18n.t('messages.file.unknownSize', '未知大小')
   const KB = 1024, MB = KB*1024, GB = MB*1024
   if (bytes < KB) return `${bytes} B`
   if (bytes < MB) return `${(bytes/KB).toFixed(1)} KB`

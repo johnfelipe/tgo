@@ -3,6 +3,7 @@ import ImageMessage from './ImageMessage'
 import { Grid, GridImg, GridItem } from './messageStyles'
 import { getGridLayout } from './messageUtils'
 import { imagePreviewManager } from '../ImagePreview'
+import i18n from '../../i18n'
 
 export interface MixedImagesProps {
   images: Array<{ url: string; width: number; height: number }>
@@ -17,9 +18,9 @@ interface SquareItemProps {
 function SquareItem({ url, moreCount = 0, onClick }: SquareItemProps){
   const [error, setError] = useState(false)
   return (
-    <GridItem onClick={onClick} title={moreCount>0?`+${moreCount}`:'点击查看大图'}>
+    <GridItem onClick={onClick} title={moreCount>0?`+${moreCount}`:i18n.t('messages.image.clickToEnlarge', '点击查看大图')}>
       {!error ? (
-        <GridImg src={url} alt="[图片]" loading="lazy" onError={()=>setError(true)} />
+        <GridImg src={url} alt={i18n.t('messages.image.placeholder', '[图片]')} loading="lazy" onError={()=>setError(true)} />
       ) : (
         <div style={{width:'100%',height:'100%',display:'grid',placeItems:'center', color:'#9ca3af', fontSize:12}}>图片加载失败</div>
       )}

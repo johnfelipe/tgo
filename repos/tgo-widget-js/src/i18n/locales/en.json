@@ -38,7 +38,9 @@
     "channelNotExist": "Session does not exist or has expired",
     "disbanded": "Session has been disbanded",
     "systemError": "System error, please try again later",
-    "networkError": "Network error or timeout, please check your connection"
+    "networkError": "Network error or timeout, please check your connection",
+    "streamAbnormalEnd": "The stream ended unexpectedly",
+    "unknown": "Unknown error"
   },
   "file": {
     "download": "Download"
@@ -48,5 +50,37 @@
     "sessionTransferred": "Session transferred. Agent {{name0}} has transferred you to Agent {{name1}}.",
     "sessionClosed": "Session ended. Agent {{name0}} has completed the service.",
     "sessionClosedNoAgent": "Session ended."
+  },
+  "imagePreview": {
+    "close": "Close (Esc)",
+    "previous": "Previous (←)",
+    "next": "Next (→)",
+    "imageAlt": "Image preview {{index}}"
+  },
+  "messages": {
+    "file": {
+      "unknownSize": "Unknown size",
+      "download": "Download",
+      "downloadLabel": "Download file: {{name}}"
+    },
+    "image": {
+      "clickToEnlarge": "Click to enlarge",
+      "enlarge": "View full image",
+      "placeholder": "[Image]"
+    }
+  },
+  "time": {
+    "justNow": "Just now",
+    "minutesAgo": "{{count}} min ago",
+    "yesterdayAt": "Yesterday {{time}}",
+    "weekdays": {
+      "0": "Sunday",
+      "1": "Monday",
+      "2": "Tuesday",
+      "3": "Wednesday",
+      "4": "Thursday",
+      "5": "Friday",
+      "6": "Saturday"
+    }
   }
 }

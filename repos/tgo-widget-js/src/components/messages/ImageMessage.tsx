@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react'
 import { ImgBox, ImgEl } from './messageStyles'
 import { imagePreviewManager } from '../ImagePreview'
+import i18n from '../../i18n'
 
 export interface ImageMessageProps {
   url: string
@@ -57,12 +58,12 @@ export default function ImageMessage({ url, w, h, allImages, imageIndex = 0 }: I
     <ImgBox
       style={{ width: dw, height: dh }}
       onClick={handleClick}
-      title="点击查看大图"
+      title={i18n.t('messages.image.clickToEnlarge', '点击查看大图')}
       role="button"
-      aria-label="查看大图"
+      aria-label={i18n.t('messages.image.enlarge', '查看大图')}
     >
       {!error ? (
-        <ImgEl src={url} alt="[图片]" loading="lazy" onError={()=>setError(true)} />
+        <ImgEl src={url} alt={i18n.t('messages.image.placeholder', '[图片]')} loading="lazy" onError={()=>setError(true)} />
       ) : (
         <div style={{width:'100%',height:'100%',display:'grid',placeItems:'center', color:'#9ca3af', fontSize:12}}>图片加载失败</div>
       )}

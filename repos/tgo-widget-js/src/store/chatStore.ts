@@ -358,7 +358,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
         const title = pConfig.widget_title || 'Tgo'
         let content = ''
         if (chat.payload.type === 1) content = chat.payload.content
-        else if (chat.payload.type === 2) content = '[图片]'
+        else if (chat.payload.type === 2) content = i18n.t('messages.image.placeholder', '[图片]')
         else if (chat.payload.type === 3) content = '[文件]'
         
         if (content) {
@@ -436,7 +436,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
             // Flush parser before finalizing
             const closeParser = activeParsers.get(clientMsgNo)
             if (closeParser) { closeParser.flush(); activeParsers.delete(clientMsgNo) }
-            const errorMessage = eventData?.payload?.end_reason > 0 ? '流异常结束' : undefined
+            const errorMessage = eventData?.payload?.end_reason > 0 ? i18n.t('errors.streamAbnormalEnd', '流异常结束') : undefined
             console.log('[Chat] Stream closed for message:', clientMsgNo, errorMessage ? `error: ${errorMessage}` : '')
             get().finalizeStreamMessage(clientMsgNo, errorMessage)
             try { get().markStreamingEnd() } catch {}
@@ -447,7 +447,7 @@ export const useChatStore = create<ChatState>((set, get) => ({
             if (!clientMsgNo) return
             const errParser = activeParsers.get(clientMsgNo)
             if (errParser) { errParser.flush(); activeParsers.delete(clientMsgNo) }
-            const errorMessage = eventData?.payload?.error || '未知错误'
+            const errorMessage = eventData?.payload?.error || i18n.t('errors.unknown', '未知错误')
             console.log('[Chat] Stream error for message:', clientMsgNo, errorMessage)
             get().finalizeStreamMessage(clientMsgNo, errorMessage)
             try { get().markStreamingEnd() } catch {}

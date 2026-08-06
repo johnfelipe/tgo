@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react'
 import styled from '@emotion/styled'
+import i18n from '../i18n'
 
 interface ImagePreviewProps {
   images: string[]
@@ -194,7 +195,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ images, initialIndex
 
   return (
     <Overlay ref={overlayRef} onClick={handleOverlayClick}>
-      <CloseButton onClick={onClose} title="关闭 (Esc)">×</CloseButton>
+      <CloseButton onClick={onClose} title={i18n.t('imagePreview.close', '关闭 (Esc)')}>×</CloseButton>
       
       {hasMultiple && (
         <>
@@ -202,7 +203,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ images, initialIndex
             direction="left" 
             onClick={goToPrev} 
             disabled={currentIndex === 0}
-            title="上一张 (←)"
+            title={i18n.t('imagePreview.previous', '上一张 (←)')}
           >
             ‹
           </NavButton>
@@ -210,7 +211,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ images, initialIndex
             direction="right" 
             onClick={goToNext} 
             disabled={currentIndex === images.length - 1}
-            title="下一张 (→)"
+            title={i18n.t('imagePreview.next', '下一张 (→)')}
           >
             ›
           </NavButton>
@@ -224,7 +225,7 @@ export const ImagePreview: React.FC<ImagePreviewProps> = ({ images, initialIndex
         ) : (
           <PreviewImage
             src={currentImage}
-            alt={`预览图片 ${currentIndex + 1}`}
+            alt={i18n.t('imagePreview.imageAlt', { index: currentIndex + 1, defaultValue: '预览图片 {{index}}' })}
             scale={scale}
             onClick={toggleZoom}
             onLoad={() => setLoading(false)}

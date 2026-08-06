@@ -9,6 +9,7 @@ import { useChatStore, usePlatformStore } from './store'
 import { resolveApiKey, resolveMode } from './utils/url'
 import { recordVisitorActivity } from './services/visitorActivity'
 import { ThemeProvider } from './contexts/ThemeContext'
+import i18n from './i18n'
 
 
 const WidgetWrap = styled.div`
@@ -79,7 +80,7 @@ export default function App(){
 
     let content = ''
     if (lastMsg.payload.type === 1) content = lastMsg.payload.content
-    else if (lastMsg.payload.type === 2) content = '[图片]'
+    else if (lastMsg.payload.type === 2) content = i18n.t('messages.image.placeholder', '[图片]')
     else if (lastMsg.payload.type === 3) content = '[文件]'
     else if (lastMsg.streamData) content = lastMsg.streamData
 
