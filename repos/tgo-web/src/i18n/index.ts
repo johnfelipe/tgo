@@ -6,11 +6,12 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 
 import enTranslations from './locales/en.json';
 import zhTranslations from './locales/zh.json';
+import esTranslations from './locales/es-419.json';
 
 
 /**
  * i18n Configuration for TGO Web
- * Supports Chinese (default) and English languages
+ * Supports Chinese (default), English and Latin American Spanish
  */
 const resources = {
   zh: {
@@ -18,16 +19,20 @@ const resources = {
   },
   en: {
     translation: enTranslations
+  },
+  es: {
+    translation: esTranslations
   }
 };
 
 // Determine initial language with support for 'system'/'auto' preference
-const SUPPORTED_LANGS = ['zh', 'en'] as const;
+const SUPPORTED_LANGS = ['zh', 'en', 'es'] as const;
 type SupportedLang = typeof SUPPORTED_LANGS[number];
 
 const mapToSupportedLang = (lng?: string | null): SupportedLang => {
   const code = (lng || '').toLowerCase();
   if (code.startsWith('zh')) return 'zh';
+  if (code.startsWith('es')) return 'es';
   return 'en';
 };
 
@@ -46,7 +51,7 @@ try {
 
 const initialLng: SupportedLang = (storedPref === 'system' || storedPref === 'auto' || !storedPref)
   ? detectSystemLang()
-  : (storedPref === 'zh' || storedPref === 'en')
+  : (SUPPORTED_LANGS as readonly string[]).includes(storedPref)
     ? (storedPref as SupportedLang)
     : detectSystemLang();
 
