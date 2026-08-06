@@ -4,6 +4,7 @@ import type { Message, WuKongIMMessage, ChannelInfo } from '@/types';
 import { WuKongIMApiService, WuKongIMUtils } from '@/services/wukongimApi';
 import { getChannelKey } from '@/utils/channelUtils';
 import { MESSAGE_SENDER_TYPE, STORAGE_KEYS } from '@/constants';
+import i18n from '@/i18n';
 
 // Track channels currently loading history to prevent duplicate requests
 const loadingHistoryChannels = new Set<string>();
@@ -210,7 +211,7 @@ export const useMessageStore = create<MessageState>()(
           console.error('Failed to load historical messages:', error);
           loadingHistoryChannels.delete(key);
           set({
-            historyError: error instanceof Error ? error.message : '加载历史消息失败',
+            historyError: error instanceof Error ? error.message : i18n.t('runtime.chat.loadHistoryFailed', '加载历史消息失败'),
             isLoadingHistory: false,
           });
         }
@@ -255,7 +256,7 @@ export const useMessageStore = create<MessageState>()(
         } catch (error) {
           console.error('Failed to load more historical messages:', error);
           set({
-            historyError: error instanceof Error ? error.message : '加载更多消息失败',
+            historyError: error instanceof Error ? error.message : i18n.t('runtime.chat.loadMoreFailed', '加载更多消息失败'),
             isLoadingHistory: false,
           });
         }
@@ -305,7 +306,7 @@ export const useMessageStore = create<MessageState>()(
           );
         } catch (error) {
           console.error('Failed to load newer messages:', error);
-          set({ historyError: error instanceof Error ? error.message : '加载更新消息失败' }, false, 'loadNewerHistoryError');
+          set({ historyError: error instanceof Error ? error.message : i18n.t('runtime.chat.loadNewerFailed', '加载更新消息失败') }, false, 'loadNewerHistoryError');
         }
       },
 
@@ -352,7 +353,7 @@ export const useMessageStore = create<MessageState>()(
         } catch (error) {
           console.error('Failed to load message context by seq:', error);
           set(
-            { historyError: error instanceof Error ? error.message : '加载消息上下文失败', isLoadingHistory: false },
+            { historyError: error instanceof Error ? error.message : i18n.t('runtime.chat.loadContextFailed', '加载消息上下文失败'), isLoadingHistory: false },
             false,
             'loadMessageContextError'
           );

@@ -11,6 +11,7 @@ import {
   VISITOR_STATUS,
   STORAGE_KEYS,
 } from '@/constants';
+import i18n from '@/i18n';
 
 // Debounce map for unread clearing API calls (per conversation)
 const pendingUnreadTimers: Record<string, ReturnType<typeof setTimeout>> = {};
@@ -86,7 +87,7 @@ export const useConversationStore = create<ConversationState>()(
           const newChat: Chat = {
             id,
             platform,
-            lastMessage: '新对话已创建',
+            lastMessage: i18n.t('runtime.chat.conversationCreated', '新对话已创建'),
             timestamp: new Date().toISOString(),
             lastTimestampSec: Math.floor(Date.now() / 1000),
             status: CHAT_STATUS_CONST.ACTIVE,
@@ -171,7 +172,7 @@ export const useConversationStore = create<ConversationState>()(
           const lower = searchQuery.toLowerCase();
           return chats.filter((chat: Chat) => {
             const baseId = chat.channelId || chat.id;
-            const fallbackName = `访客${String(baseId).slice(-4)}`;
+            const fallbackName = i18n.t('runtime.chat.visitorWithId', { id: String(baseId).slice(-4), defaultValue: '访客{{id}}' });
             const name = (chat.channelInfo?.name || fallbackName).toLowerCase();
             return name.includes(lower) || chat.lastMessage.toLowerCase().includes(lower);
           });
@@ -202,7 +203,7 @@ export const useConversationStore = create<ConversationState>()(
         // For STREAM messages, use a placeholder if content is empty
         let content = message.content;
         if (message.payloadType === MessagePayloadType.STREAM && !content) {
-          content = 'AI 正在输入...';
+          content = i18n.t('runtime.chat.aiTyping', 'AI 正在输入...');
         }
 
                   return {

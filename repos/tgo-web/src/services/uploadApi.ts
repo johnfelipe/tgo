@@ -1,4 +1,5 @@
 import { apiClient } from './api';
+import i18n from '@/i18n';
 
 export interface UploadImageResponse {
   url: string; // public URL
@@ -19,7 +20,7 @@ export async function uploadImage(file: File): Promise<UploadImageResponse> {
     formData.append('file', file);
     return await apiClient.postFormData<UploadImageResponse>(endpoint, formData);
   } catch (error) {
-    const message = error instanceof Error ? error.message : '上传失败，请稍后重试';
+    const message = error instanceof Error ? error.message : i18n.t('runtime.upload.failedRetry', '上传失败，请稍后重试');
     throw new Error(message);
   }
 }

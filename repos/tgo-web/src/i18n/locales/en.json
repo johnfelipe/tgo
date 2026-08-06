@@ -3834,7 +3834,8 @@
       "notSupportChannelType": "Unsupported channel type",
       "disband": "Channel disbanded",
       "sendBan": "Sending is banned",
-      "sendFailed": "Failed to send message (error code: {{code}})"
+      "sendFailed": "Failed to send message (error code: {{code}})",
+      "streamAbnormalEnd": "Stream ended abnormally"
     }
   },
   "skills": {
@@ -3913,6 +3914,161 @@
       "errors": {
         "urlRequired": "Please enter a GitHub directory URL",
         "urlFormat": "Please enter a valid GitHub URL, supports directory or file links, e.g.: https://github.com/owner/repo/tree/branch/path"
+      }
+    }
+  },
+  "runtime": {
+    "chat": {
+      "visitorWithId": "Visitor {{id}}",
+      "visitor": "Visitor",
+      "routeUnavailable": "Could not get the WuKongIM route address, please try again later",
+      "imagePlaceholder": "[Image]",
+      "aiTyping": "AI is typing...",
+      "loadChannelFailed": "Failed to load the channel information",
+      "conversationCreated": "New conversation created",
+      "loadHistoryFailed": "Failed to load the message history",
+      "loadMoreFailed": "Failed to load more messages",
+      "loadNewerFailed": "Failed to load newer messages",
+      "loadContextFailed": "Failed to load the message context",
+      "noMessages": "No messages yet",
+      "unknownChannel": "Unknown channel"
+    },
+    "errors": {
+      "connectionInconsistentReconnectFailed": "Connection state is inconsistent and reconnecting failed, please refresh the page",
+      "connectionInconsistentRelogin": "Connection state is inconsistent, please sign in again",
+      "network": "Network connection failed, please check your connection and try again",
+      "timeout": "Request timed out, please try again later",
+      "badRequest": "Invalid request parameters, please check your input",
+      "unauthorized": "Authentication failed, please sign in again",
+      "forbidden": "You do not have permission to perform this action",
+      "notFound": "The requested resource does not exist",
+      "conflict": "Resource conflict, please refresh the page and try again",
+      "payloadTooLarge": "The file is too large, please choose a smaller one",
+      "unsupportedMediaType": "Unsupported file type",
+      "serverError": "Server error, please try again later",
+      "unauthorizedRetry": "Authentication failed, please sign in again and retry",
+      "tooManyRequests": "Too many requests, please try again later",
+      "internalServerError": "Internal server error, please try again later",
+      "serviceUnavailable": "Service temporarily unavailable, please try again later",
+      "unknown": "An unknown error occurred, please try again later",
+      "authFailed": "Authentication failed"
+    },
+    "agents": {
+      "defaultRole": "Expert"
+    },
+    "upload": {
+      "parseError": "Could not parse the upload response",
+      "networkError": "Network error or server unavailable",
+      "aborted": "Upload cancelled",
+      "forbidden": "You do not have permission to upload files",
+      "rejectedTooLarge": "The file is too large and the server rejected it. Choose a smaller file or ask an administrator to raise the upload limit.",
+      "failedWithStatus": "Upload failed ({{status}})",
+      "failedRetry": "Upload failed, please try again later"
+    },
+    "files": {
+      "loadListFailed": "Failed to load the file list",
+      "previewInDevelopment": "Preview file: {{fileName}}\n\nThis feature is under development...",
+      "unnamed": "Unnamed file"
+    },
+    "notifications": {
+      "testTitle": "Test notification",
+      "testBody": "This is a test notification used to verify that notifications work correctly."
+    },
+    "auth": {
+      "loginFailed": "Sign in failed",
+      "registerFailed": "Sign up failed",
+      "codeExchangeFailed": "Authorization code exchange failed"
+    },
+    "knowledge": {
+      "loadListFailed": "Failed to load the knowledge bases",
+      "createFailed": "Failed to create the knowledge base",
+      "updateFailed": "Failed to update the knowledge base",
+      "deleteFailed": "Failed to delete the knowledge base",
+      "copyTitle": "{{title}} (copy)"
+    },
+    "common": {
+      "currentUser": "Current user",
+      "disabled": "Disabled",
+      "loadFailed": "Loading failed",
+      "syncFailed": "Sync failed",
+      "other": "Other",
+      "noDescription": "No description",
+      "all": "All",
+      "enabled": "Enabled",
+      "delete": "Delete",
+      "action": "Action"
+    },
+    "platform": {
+      "newPlatform": "New platform",
+      "notConfigured": "Not configured",
+      "connected": "Connected",
+      "loadDetailFailed": "Failed to load the platform details",
+      "connectionFailed": "Connection failed"
+    },
+    "time": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "daysAgo": "{{count}} days ago",
+      "weeksAgo": "{{count}} weeks ago",
+      "monthsAgo": "{{count}} months ago",
+      "yearsAgo": "{{count}} years ago"
+    },
+    "tools": {
+      "plugin": "Plugin",
+      "http": "HTTP tool",
+      "unknown": "Unknown tool",
+      "category": {
+        "productivity": "Productivity",
+        "communication": "Communication",
+        "dataAnalysis": "Data analysis",
+        "ai": "AI tools",
+        "integration": "Integrations",
+        "unknown": "Unknown category"
+      }
+    },
+    "toast": {
+      "actionFailed": "Action failed",
+      "tryAgainLater": "Please try again later",
+      "signInAgain": "Please sign in again and retry",
+      "networkError": "Network error",
+      "checkNetwork": "Please check your network connection and try again",
+      "forbidden": "Insufficient permissions",
+      "cannotPerform": "This action cannot be performed",
+      "fileTooLarge": "File too large",
+      "chooseSmallerFile": "Please choose a smaller file",
+      "wrongFileType": "Wrong file type",
+      "serverError": "Server error",
+      "uploadSuccess": "Upload complete",
+      "deleteSuccess": "Deleted",
+      "downloadSuccess": "Download complete",
+      "actionSuccess": "Action completed",
+      "uploadFailed": "Upload failed",
+      "deleteFailed": "Delete failed",
+      "downloadFailed": "Download failed",
+      "createSuccess": "Created",
+      "updateSuccess": "Updated",
+      "createFailed": "Create failed",
+      "updateFailed": "Update failed",
+      "fileMessage": "File \"{{fileName}}\" {{title}}",
+      "knowledgeBaseNamedMessage": "Knowledge base \"{{name}}\" {{title}}",
+      "knowledgeBaseMessage": "Knowledge base {{title}}"
+    },
+    "workflow": {
+      "node": {
+        "userInput": "User input",
+        "timer": "Scheduled trigger",
+        "apiCall": "API call",
+        "llmCall": "LLM call",
+        "tool": "Tool",
+        "classifier": "Question classifier"
+      },
+      "var": {
+        "body": "Request body",
+        "query": "Query parameters",
+        "headers": "Request headers",
+        "responseBody": "Response body",
+        "statusCode": "Status code",
+        "responseHeaders": "Response headers"
       }
     }
   }

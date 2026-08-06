@@ -10,6 +10,7 @@ import type {
   ToolStoreItem,
   AiTool
 } from '@/types';
+import i18n from '@/i18n';
 
 /**
  * Tool Summary to Store Item Transformer
@@ -22,11 +23,11 @@ export class ToolSummaryToStoreItemTransformer extends BaseTransformerClass<Tool
       title: TransformUtils.createDisplayName(toolSummary.title_zh || toolSummary.title, toolSummary.name),
       title_zh: toolSummary.title_zh,
       title_en: toolSummary.title_en,
-      description: TransformUtils.sanitizeString(toolSummary.description_zh || toolSummary.description, '暂无描述'),
+      description: TransformUtils.sanitizeString(toolSummary.description_zh || toolSummary.description, i18n.t('runtime.common.noDescription', '暂无描述')),
       description_zh: toolSummary.description_zh,
       description_en: toolSummary.description_en,
       version: TransformUtils.sanitizeString(toolSummary.version, '1.0.0'),
-      category: TransformUtils.sanitizeString(toolSummary.category, '其他'),
+      category: TransformUtils.sanitizeString(toolSummary.category, i18n.t('runtime.common.other', '其他')),
       categories: TransformUtils.transformToStoreCategories(toolSummary.category),
       tags: TransformUtils.extractTags(toolSummary.tags),
       
@@ -49,7 +50,7 @@ export class ToolSummaryToStoreItemTransformer extends BaseTransformerClass<Tool
       // Default UI fields
       icon: '🔧',
       screenshots: [],
-      longDescription: TransformUtils.sanitizeString(toolSummary.description, '暂无描述'),
+      longDescription: TransformUtils.sanitizeString(toolSummary.description, i18n.t('runtime.common.noDescription', '暂无描述')),
       requirements: [],
       changelog: '',
       methods: [],
@@ -114,7 +115,7 @@ export class ToolResponseToAiToolTransformer extends BaseTransformerClass<ToolRe
       id: toolResponse.id,
       name: TransformUtils.sanitizeString(toolResponse.name),
       title: TransformUtils.createDisplayName(toolResponse.title_zh || toolResponse.title, toolResponse.name),
-      description: TransformUtils.sanitizeString(toolResponse.description_zh || toolResponse.description, '暂无描述'),
+      description: TransformUtils.sanitizeString(toolResponse.description_zh || toolResponse.description, i18n.t('runtime.common.noDescription', '暂无描述')),
       version: TransformUtils.sanitizeString(toolResponse.version, '1.0.0'),
       category: TransformUtils.transformCategory(toolResponse.category),
       tags: TransformUtils.extractTags(toolResponse.tags),

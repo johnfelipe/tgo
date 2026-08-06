@@ -5,6 +5,7 @@
 
 import { apiClient } from './api';
 import BaseApiService from './base/BaseApiService';
+import i18n from '@/i18n';
 
 
 // Helper function to check if user is authenticated
@@ -34,51 +35,51 @@ export const handleApiError = (error: unknown): string => {
 
     // Network errors
     if (message.includes('network') || message.includes('fetch')) {
-      return '网络连接失败，请检查网络连接后重试';
+      return i18n.t('runtime.errors.network', '网络连接失败，请检查网络连接后重试');
     }
 
     // Timeout errors
     if (message.includes('timeout')) {
-      return '请求超时，请稍后重试';
+      return i18n.t('runtime.errors.timeout', '请求超时，请稍后重试');
     }
 
     // HTTP status errors
     if (message.includes('400')) {
-      return '请求参数错误，请检查输入内容';
+      return i18n.t('runtime.errors.badRequest', '请求参数错误，请检查输入内容');
     }
     if (message.includes('401')) {
-      return '身份验证失败，请重新登录';
+      return i18n.t('runtime.errors.unauthorized', '身份验证失败，请重新登录');
     }
     if (message.includes('403')) {
-      return '权限不足，无法执行此操作';
+      return i18n.t('runtime.errors.forbidden', '权限不足，无法执行此操作');
     }
     if (message.includes('404')) {
-      return '请求的资源不存在';
+      return i18n.t('runtime.errors.notFound', '请求的资源不存在');
     }
     if (message.includes('409')) {
-      return '资源冲突，请刷新页面后重试';
+      return i18n.t('runtime.errors.conflict', '资源冲突，请刷新页面后重试');
     }
     if (message.includes('413')) {
-      return '文件过大，请选择较小的文件';
+      return i18n.t('runtime.errors.payloadTooLarge', '文件过大，请选择较小的文件');
     }
     if (message.includes('415')) {
-      return '不支持的文件类型';
+      return i18n.t('runtime.errors.unsupportedMediaType', '不支持的文件类型');
     }
     if (message.includes('429')) {
-      return '请求过于频繁，请稍后重试';
+      return i18n.t('runtime.errors.tooManyRequests', '请求过于频繁，请稍后重试');
     }
     if (message.includes('500')) {
-      return '服务器内部错误，请稍后重试';
+      return i18n.t('runtime.errors.internalServerError', '服务器内部错误，请稍后重试');
     }
     if (message.includes('502') || message.includes('503') || message.includes('504')) {
-      return '服务暂时不可用，请稍后重试';
+      return i18n.t('runtime.errors.serviceUnavailable', '服务暂时不可用，请稍后重试');
     }
 
     // Return original message if no specific pattern matches
     return error.message;
   }
 
-  return '发生未知错误，请稍后重试';
+  return i18n.t('runtime.errors.unknown', '发生未知错误，请稍后重试');
 };
 
 // API Response Types based on OpenAPI specification

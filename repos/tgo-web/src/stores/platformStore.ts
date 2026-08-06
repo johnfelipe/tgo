@@ -3,6 +3,7 @@ import { devtools, persist } from 'zustand/middleware';
 import type { Platform, PlatformConfig, PlatformType } from '@/types';
 import platformsApiService, { type PlatformResponse, type PlatformUpdateRequest } from '@/services/platformsApi';
 import { useOnboardingStore } from './onboardingStore';
+import i18n from '@/i18n';
 
 interface PlatformState {
   // 平台数据
@@ -104,7 +105,7 @@ export const usePlatformStore = create<PlatformState>()(
 
           try {
             // Prepare request body according to API schema
-            const name = platformData.name || '新平台';
+            const name = platformData.name || i18n.t('runtime.platform.newPlatform', '新平台');
             const type = (platformData.type as PlatformType) || 'custom';
             const config = (platformData.config as Record<string, any>) || undefined;
 
@@ -122,7 +123,7 @@ export const usePlatformStore = create<PlatformState>()(
               icon: platformData.icon || 'Webhook',
               iconColor: platformData.iconColor || 'text-gray-500',
               status: 'unconfigured',
-              statusText: '未配置',
+              statusText: i18n.t('runtime.platform.notConfigured', '未配置'),
               statusColor: 'bg-gray-400',
               type: apiResp.type as PlatformType,
               description: platformData.description || '',
@@ -197,7 +198,7 @@ export const usePlatformStore = create<PlatformState>()(
                 // If server responded, prefer its values; otherwise apply local updates
                 const mapRespToUI = (p: PlatformResponse): Platform => {
                   const status = p.is_active ? 'connected' as const : 'disabled' as const;
-                  const statusText = p.is_active ? '已连接' : '已禁用';
+                  const statusText = p.is_active ? i18n.t('runtime.platform.connected', '已连接') : i18n.t('runtime.common.disabled', '已禁用');
                   const statusColor = p.is_active ? 'bg-green-500' : 'bg-gray-400';
                   return {
                     id: p.id,
@@ -250,7 +251,7 @@ export const usePlatformStore = create<PlatformState>()(
             const p = await platformsApiService.getPlatformById(platformId);
             const state = get();
             const status = p.is_active ? 'connected' as const : 'disabled' as const;
-            const statusText = p.is_active ? '已连接' : '已禁用';
+            const statusText = p.is_active ? i18n.t('runtime.platform.connected', '已连接') : i18n.t('runtime.common.disabled', '已禁用');
             const statusColor = p.is_active ? 'bg-green-500' : 'bg-gray-400';
             const mapped: Platform = {
               id: p.id,
@@ -285,7 +286,7 @@ export const usePlatformStore = create<PlatformState>()(
             console.error('获取平台详情失败:', error);
             set({
               isLoadingDetail: false,
-              detailLoadError: (error as Error).message || '加载平台详情失败'
+              detailLoadError: (error as Error).message || i18n.t('runtime.platform.loadDetailFailed', '加载平台详情失败')
             }, false, 'fetchPlatformByIdError');
             throw error; // Re-throw to allow caller to handle
           }
@@ -362,7 +363,7 @@ export const usePlatformStore = create<PlatformState>()(
               const map = (p: Platform): Platform => ({
                 ...p,
                 status: 'connected',
-                statusText: '已连接',
+                statusText: i18n.t('runtime.platform.connected', '已连接'),
                 statusColor: 'bg-green-500',
               });
               return {
@@ -383,7 +384,7 @@ export const usePlatformStore = create<PlatformState>()(
               const map = (p: Platform): Platform => ({
                 ...p,
                 status: 'disabled',
-                statusText: '已禁用',
+                statusText: i18n.t('runtime.common.disabled', '已禁用'),
                 statusColor: 'bg-gray-400',
               });
               return {
@@ -406,7 +407,7 @@ export const usePlatformStore = create<PlatformState>()(
 
             if (platform) {
               const newStatus = platform.status === 'connected' ? 'disabled' : 'connected';
-              const newStatusText = newStatus === 'connected' ? '已连接' : '已禁用';
+              const newStatusText = newStatus === 'connected' ? i18n.t('runtime.platform.connected', '已连接') : i18n.t('runtime.common.disabled', '已禁用');
               const newStatusColor = newStatus === 'connected' ? 'bg-green-500' : 'bg-gray-400';
 
               await get().updatePlatform(platformId, {
@@ -435,13 +436,13 @@ export const usePlatformStore = create<PlatformState>()(
             if (isSuccess) {
               await get().updatePlatform(platformId, {
                 status: 'connected',
-                statusText: '已连接',
+                statusText: i18n.t('runtime.platform.connected', '已连接'),
                 statusColor: 'bg-green-500'
               });
             } else {
               await get().updatePlatform(platformId, {
                 status: 'error',
-                statusText: '连接失败',
+                statusText: i18n.t('runtime.platform.connectionFailed', '连接失败'),
                 statusColor: 'bg-red-500'
               });
             }
@@ -584,7 +585,7 @@ export const usePlatformStore = create<PlatformState>()(
               // Map API responses directly; use API-provided icon (raw SVG) and type
               const mapped: Platform[] = items.map((p) => {
                 const status = p.is_active ? 'connected' as const : 'disabled' as const;
-                const statusText = p.is_active ? '已连接' : '已禁用';
+                const statusText = p.is_active ? i18n.t('runtime.platform.connected', '已连接') : i18n.t('runtime.common.disabled', '已禁用');
                 const statusColor = p.is_active ? 'bg-green-500' : 'bg-gray-400';
 
                 return {
@@ -619,7 +620,7 @@ export const usePlatformStore = create<PlatformState>()(
             set({ platforms: all, isLoading: false, loadError: null }, false, 'initializeStoreSuccess');
           } catch (error) {
             console.error('加载平台列表失败:', error);
-            set({ isLoading: false, loadError: error instanceof Error ? error.message : '加载失败' }, false, 'initializeStoreError');
+            set({ isLoading: false, loadError: error instanceof Error ? error.message : i18n.t('runtime.common.loadFailed', '加载失败') }, false, 'initializeStoreError');
           }
         }
       }),

@@ -14,6 +14,7 @@ import type {
   AgentToolResponse,
   ToolSummary
 } from '@/types';
+import i18n from '@/i18n';
 
 /**
  * AI Agents API Service Class
@@ -232,7 +233,7 @@ export class AIAgentsTransformUtils {
       avatar: '/api/placeholder/40/40', // Default avatar
       status: 'active' as const,
       type: 'expert' as const,
-      role: apiAgent.config?.profession || '专家',
+      role: apiAgent.config?.profession || i18n.t('runtime.agents.defaultRole', '专家'),
       llmModel: (apiAgent as any).ai_provider_id && apiAgent.model ? `${(apiAgent as any).ai_provider_id}:${apiAgent.model}` : (apiAgent.model || ''),
       endpoint: undefined,
       capabilities: apiAgent.config?.capabilities || [],

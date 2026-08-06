@@ -81,9 +81,9 @@
     "respondDirectlyDesc": "跳过成员回答汇总，直接返回回答",
     "markdown": "Markdown 格式",
     "markdownDesc": "使用 Markdown 格式化输出内容",
-      "addDatetime": "添加日期时间",
-      "addDatetimeDesc": "在上下文中包含当前日期时间",
-      "numHistoryRuns": "历史会话轮数",
+    "addDatetime": "添加日期时间",
+    "addDatetimeDesc": "在上下文中包含当前日期时间",
+    "numHistoryRuns": "历史会话轮数",
     "toolCallLimit": "工具调用限制",
     "skillsEnabled": "启用技能",
     "skillsEnabledDesc": "允许 AI 员工自动发现并使用项目中的专业技能"
@@ -3845,7 +3845,8 @@
       "notSupportChannelType": "不支持的频道类型",
       "disband": "频道已解散",
       "sendBan": "发送被禁止",
-      "sendFailed": "发送消息失败 (错误码: {{code}})"
+      "sendFailed": "发送消息失败 (错误码: {{code}})",
+      "streamAbnormalEnd": "流异常结束"
     }
   },
   "skills": {
@@ -3924,6 +3925,161 @@
       "errors": {
         "urlRequired": "请输入 GitHub 目录地址",
         "urlFormat": "请输入有效的 GitHub 地址，支持目录或文件链接，如：https://github.com/owner/repo/tree/branch/path"
+      }
+    }
+  },
+  "runtime": {
+    "chat": {
+      "visitorWithId": "访客{{id}}",
+      "visitor": "访客",
+      "routeUnavailable": "无法获取WuKongIM路由地址，请稍后重试",
+      "imagePlaceholder": "[图片]",
+      "aiTyping": "AI 正在输入...",
+      "loadChannelFailed": "获取频道信息失败",
+      "conversationCreated": "新对话已创建",
+      "loadHistoryFailed": "加载历史消息失败",
+      "loadMoreFailed": "加载更多消息失败",
+      "loadNewerFailed": "加载更新消息失败",
+      "loadContextFailed": "加载消息上下文失败",
+      "noMessages": "暂无消息",
+      "unknownChannel": "未知频道"
+    },
+    "errors": {
+      "connectionInconsistentReconnectFailed": "连接状态不一致，重连失败，请刷新页面",
+      "connectionInconsistentRelogin": "连接状态不一致，请重新登录",
+      "network": "网络连接失败，请检查网络连接后重试",
+      "timeout": "请求超时，请稍后重试",
+      "badRequest": "请求参数错误，请检查输入内容",
+      "unauthorized": "身份验证失败，请重新登录",
+      "forbidden": "权限不足，无法执行此操作",
+      "notFound": "请求的资源不存在",
+      "conflict": "资源冲突，请刷新页面后重试",
+      "payloadTooLarge": "文件过大，请选择较小的文件",
+      "unsupportedMediaType": "不支持的文件类型",
+      "serverError": "服务器错误，请稍后重试",
+      "unauthorizedRetry": "身份验证失败，请重新登录后再试",
+      "tooManyRequests": "请求过于频繁，请稍后重试",
+      "internalServerError": "服务器内部错误，请稍后重试",
+      "serviceUnavailable": "服务暂时不可用，请稍后重试",
+      "unknown": "发生未知错误，请稍后重试",
+      "authFailed": "身份验证失败"
+    },
+    "agents": {
+      "defaultRole": "专家"
+    },
+    "upload": {
+      "parseError": "无法解析上传响应",
+      "networkError": "网络错误或服务器不可用",
+      "aborted": "上传已取消",
+      "forbidden": "权限不足，无法上传文件",
+      "rejectedTooLarge": "文件过大，服务器拒绝接收。请选择较小的文件或联系管理员调整上传限制。",
+      "failedWithStatus": "上传失败 ({{status}})",
+      "failedRetry": "上传失败，请稍后重试"
+    },
+    "files": {
+      "loadListFailed": "加载文件列表失败",
+      "previewInDevelopment": "预览文件: {{fileName}}\\n\\n此功能正在开发中...",
+      "unnamed": "未命名文件"
+    },
+    "notifications": {
+      "testTitle": "测试通知",
+      "testBody": "这是一条测试通知，用于验证通知功能是否正常工作。"
+    },
+    "auth": {
+      "loginFailed": "登录失败",
+      "registerFailed": "注册失败",
+      "codeExchangeFailed": "授权码交换失败"
+    },
+    "knowledge": {
+      "loadListFailed": "获取知识库列表失败",
+      "createFailed": "创建知识库失败",
+      "updateFailed": "更新知识库失败",
+      "deleteFailed": "删除知识库失败",
+      "copyTitle": "{{title}} (副本)"
+    },
+    "common": {
+      "currentUser": "当前用户",
+      "disabled": "已禁用",
+      "loadFailed": "加载失败",
+      "syncFailed": "同步失败",
+      "other": "其他",
+      "noDescription": "暂无描述",
+      "all": "全部",
+      "enabled": "已启用",
+      "delete": "删除",
+      "action": "操作"
+    },
+    "platform": {
+      "newPlatform": "新平台",
+      "notConfigured": "未配置",
+      "connected": "已连接",
+      "loadDetailFailed": "加载平台详情失败",
+      "connectionFailed": "连接失败"
+    },
+    "time": {
+      "today": "今天",
+      "yesterday": "昨天",
+      "daysAgo": "{{count}} 天前",
+      "weeksAgo": "{{count}} 周前",
+      "monthsAgo": "{{count}} 个月前",
+      "yearsAgo": "{{count}} 年前"
+    },
+    "tools": {
+      "plugin": "插件",
+      "http": "HTTP 工具",
+      "unknown": "未知工具",
+      "category": {
+        "productivity": "效率工具",
+        "communication": "通信工具",
+        "dataAnalysis": "数据分析",
+        "ai": "AI工具",
+        "integration": "集成服务",
+        "unknown": "未知分类"
+      }
+    },
+    "toast": {
+      "actionFailed": "操作失败",
+      "tryAgainLater": "请稍后重试",
+      "signInAgain": "请重新登录后再试",
+      "networkError": "网络错误",
+      "checkNetwork": "请检查网络连接后重试",
+      "forbidden": "权限不足",
+      "cannotPerform": "无法执行此操作",
+      "fileTooLarge": "文件过大",
+      "chooseSmallerFile": "请选择较小的文件",
+      "wrongFileType": "文件类型错误",
+      "serverError": "服务器错误",
+      "uploadSuccess": "上传成功",
+      "deleteSuccess": "删除成功",
+      "downloadSuccess": "下载完成",
+      "actionSuccess": "操作成功",
+      "uploadFailed": "上传失败",
+      "deleteFailed": "删除失败",
+      "downloadFailed": "下载失败",
+      "createSuccess": "创建成功",
+      "updateSuccess": "更新成功",
+      "createFailed": "创建失败",
+      "updateFailed": "更新失败",
+      "fileMessage": "文件 \"{{fileName}}\" {{title}}",
+      "knowledgeBaseNamedMessage": "知识库 \"{{name}}\" {{title}}",
+      "knowledgeBaseMessage": "知识库{{title}}"
+    },
+    "workflow": {
+      "node": {
+        "userInput": "用户输入",
+        "timer": "定时触发",
+        "apiCall": "API调用",
+        "llmCall": "LLM调用",
+        "tool": "Tool工具",
+        "classifier": "问题分类器"
+      },
+      "var": {
+        "body": "请求体",
+        "query": "查询参数",
+        "headers": "请求头",
+        "responseBody": "响应正文",
+        "statusCode": "状态码",
+        "responseHeaders": "响应头"
       }
     }
   }

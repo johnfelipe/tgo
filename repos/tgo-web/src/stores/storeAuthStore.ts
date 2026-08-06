@@ -4,6 +4,7 @@ import { STORAGE_KEYS } from '@/constants';
 import { storeApi } from '@/services/storeApi';
 import apiClient from '@/services/api';
 import type { ToolStoreUser, LoginFormData } from '@/types';
+import i18n from '@/i18n';
 
 interface StoreAuthState {
   isAuthenticated: boolean;
@@ -52,7 +53,7 @@ export const useStoreAuthStore = create<StoreAuthState>()(
         } catch (error: any) {
           set({
             isLoading: false,
-            error: error.response?.data?.detail || '登录失败',
+            error: error.response?.data?.detail || i18n.t('runtime.auth.loginFailed', '登录失败'),
           });
           throw error;
         }
@@ -72,7 +73,7 @@ export const useStoreAuthStore = create<StoreAuthState>()(
         } catch (error: any) {
           set({
             isLoading: false,
-            error: error.response?.data?.detail || '授权码交换失败',
+            error: error.response?.data?.detail || i18n.t('runtime.auth.codeExchangeFailed', '授权码交换失败'),
           });
           throw error;
         }

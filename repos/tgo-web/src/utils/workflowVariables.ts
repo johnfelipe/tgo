@@ -4,6 +4,7 @@
  */
 
 import type { WorkflowNode, WorkflowEdge } from '@/types/workflow';
+import i18n from '@/i18n';
 
 export interface AvailableVariable {
   nodeId: string;
@@ -69,7 +70,7 @@ export function getAvailableVariables(
         inputData.input_variables.forEach((v: any) => {
           variables.push({
             nodeId: node.id,
-            nodeLabel: data.label || '用户输入',
+            nodeLabel: data.label || i18n.t('runtime.workflow.node.userInput', '用户输入'),
             nodeType: 'input',
             variableName: v.name,
             variableType: v.type,
@@ -82,9 +83,9 @@ export function getAvailableVariables(
       const refKey = webhookData.reference_key || 'webhook_1';
       
       const subFields = [
-        { name: 'body', type: 'object' as const, desc: '请求体' },
-        { name: 'params', type: 'object' as const, desc: '查询参数' },
-        { name: 'headers', type: 'object' as const, desc: '请求头' }
+        { name: 'body', type: 'object' as const, desc: i18n.t('runtime.workflow.var.body', '请求体') },
+        { name: 'params', type: 'object' as const, desc: i18n.t('runtime.workflow.var.query', '查询参数') },
+        { name: 'headers', type: 'object' as const, desc: i18n.t('runtime.workflow.var.headers', '请求头') }
       ];
 
       subFields.forEach(field => {
@@ -101,7 +102,7 @@ export function getAvailableVariables(
       const refKey = (data as any).reference_key || 'timer_1';
       variables.push({
         nodeId: node.id,
-        nodeLabel: data.label || '定时触发',
+        nodeLabel: data.label || i18n.t('runtime.workflow.node.timer', '定时触发'),
         nodeType: 'timer',
         variableName: 'timestamp',
         variableType: 'number',
@@ -112,15 +113,15 @@ export function getAvailableVariables(
       const refKey = nodeData.reference_key || `api_1`;
       
       const subFields = [
-        { name: 'body', type: 'string' as const, desc: '响应正文' },
-        { name: 'status_code', type: 'number' as const, desc: '状态码' },
-        { name: 'headers', type: 'object' as const, desc: '响应头' }
+        { name: 'body', type: 'string' as const, desc: i18n.t('runtime.workflow.var.responseBody', '响应正文') },
+        { name: 'status_code', type: 'number' as const, desc: i18n.t('runtime.workflow.var.statusCode', '状态码') },
+        { name: 'headers', type: 'object' as const, desc: i18n.t('runtime.workflow.var.responseHeaders', '响应头') }
       ];
 
       subFields.forEach(field => {
         variables.push({
           nodeId: node.id,
-          nodeLabel: data.label || 'API调用',
+          nodeLabel: data.label || i18n.t('runtime.workflow.node.apiCall', 'API调用'),
           nodeType: 'api',
           variableName: field.name,
           variableType: field.type,
@@ -140,7 +141,7 @@ export function getAvailableVariables(
       const refKey = (data as any).reference_key || 'llm_1';
       variables.push({
         nodeId: node.id,
-        nodeLabel: data.label || 'LLM调用',
+        nodeLabel: data.label || i18n.t('runtime.workflow.node.llmCall', 'LLM调用'),
         nodeType: 'llm',
         variableName: 'text',
         fullPath: `${refKey}.text`
@@ -149,7 +150,7 @@ export function getAvailableVariables(
       const refKey = (data as any).reference_key || 'tool_1';
       variables.push({
         nodeId: node.id,
-        nodeLabel: data.label || 'Tool工具',
+        nodeLabel: data.label || i18n.t('runtime.workflow.node.tool', 'Tool工具'),
         nodeType: 'tool',
         variableName: 'result',
         fullPath: `${refKey}.result`
@@ -159,14 +160,14 @@ export function getAvailableVariables(
       variables.push(
         {
           nodeId: node.id,
-          nodeLabel: data.label || '问题分类器',
+          nodeLabel: data.label || i18n.t('runtime.workflow.node.classifier', '问题分类器'),
           nodeType: 'classifier',
           variableName: 'category_id',
           fullPath: `${refKey}.category_id`
         },
         {
           nodeId: node.id,
-          nodeLabel: data.label || '问题分类器',
+          nodeLabel: data.label || i18n.t('runtime.workflow.node.classifier', '问题分类器'),
           nodeType: 'classifier',
           variableName: 'category_name',
           fullPath: `${refKey}.category_name`

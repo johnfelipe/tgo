@@ -2,6 +2,7 @@ import { WKIM, WKIMChannelType, WKIMEvent, ReasonCode } from 'easyjssdk';
 import { Message, MessagePayloadType, WuKongIMMessage } from '../types';
 import { WuKongIMUtils } from './wukongimApi';
 import { CHANNEL_TYPE, WS_EVENT_TYPE } from '@/constants';
+import i18n from '@/i18n';
 
 
 export interface WuKongIMWebSocketConfig {
@@ -62,7 +63,10 @@ export const REASON_CODE_I18N: Record<ReasonCode, { key: string; defaultMessage:
  */
 export function getReasonCodeMessage(reasonCode: ReasonCode): string {
   const info = REASON_CODE_I18N[reasonCode];
-  return info?.defaultMessage || `发送消息失败 (错误码: ${reasonCode})`;
+  if (info) {
+    return i18n.t(info.key, info.defaultMessage);
+  }
+  return i18n.t('ws.error.sendFailed', { code: reasonCode, defaultValue: `发送消息失败 (错误码: ${reasonCode})` });
 }
 
 /**
@@ -797,7 +801,7 @@ export class WuKongIMWebSocketService {
         }
 
         if (newEventType === WS_EVENT_TYPE.STREAM_CLOSE) {
-          const errorMessage = eventData.payload?.end_reason > 0 ? '流异常结束' : undefined;
+          const errorMessage = eventData.payload?.end_reason > 0 ? i18n.t('ws.error.streamAbnormalEnd', '流异常结束') : undefined;
           this.notifyStreamEndHandlers(clientMsgNo, errorMessage);
           return;
         }

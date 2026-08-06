@@ -5,6 +5,7 @@ import { channelResponseToChannelInfo, fallbackChannelName } from '@/utils/chann
 import { getChannelKey } from '@/utils/channelUtils';
 export { getChannelKey } from '@/utils/channelUtils';
 import { DEFAULT_CHANNEL_TYPE } from '@/constants';
+import i18n from '@/i18n';
 
 
 interface ChannelStoreState {
@@ -95,7 +96,7 @@ export const useChannelStore = create<ChannelStoreState>((set, get) => ({
         return info;
       })
       .catch((error) => {
-        const message = error instanceof Error ? error.message : '获取频道信息失败';
+        const message = error instanceof Error ? error.message : i18n.t('runtime.chat.loadChannelFailed', '获取频道信息失败');
         set((state) => ({
           channels: {
             ...state.channels,

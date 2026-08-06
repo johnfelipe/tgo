@@ -2,6 +2,7 @@ import type { ChannelInfo } from '@/types';
 import { toPlatformType } from '@/utils/platformUtils';
 import type { VisitorResponse } from '@/services/visitorApi';
 import type { ChannelInfoApiResponse } from '@/services/channelApi';
+import i18n from '@/i18n';
 
 /**
  * Transform a VisitorResponse from /v1/visitors/by-channel into unified ChannelInfo
@@ -11,7 +12,7 @@ export function visitorToChannelInfo(
   channelId: string,
   channelType: number
 ): ChannelInfo {
-  const name = (visitor.name || visitor.nickname || '').trim() || `访客${visitor.id.slice(-4)}`;
+  const name = (visitor.name || visitor.nickname || '').trim() || i18n.t('runtime.chat.visitorWithId', { id: visitor.id.slice(-4), defaultValue: '访客{{id}}' });
   const avatar = (visitor.avatar_url || '').trim();
 
   return {
@@ -115,7 +116,7 @@ export function channelResponseToChannelInfo(resp: ChannelInfoApiResponse): Chan
  * Fallback helper for name from channel id when API returns nothing usable
  */
 export function fallbackChannelName(channelId: string): string {
-  if (!channelId) return '未知频道';
-  return `访客${channelId.slice(-4)}`;
+  if (!channelId) return i18n.t('runtime.chat.unknownChannel', '未知频道');
+  return i18n.t('runtime.chat.visitorWithId', { id: channelId.slice(-4), defaultValue: '访客{{id}}' });
 }
 

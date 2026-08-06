@@ -11,6 +11,7 @@
 import type { Message, Chat } from '@/types';
 import { MESSAGE_SENDER_TYPE } from '@/constants';
 import { useAuthStore } from '@/stores/authStore';
+import i18n from '@/i18n';
 
 /**
  * 通知偏好设置接口
@@ -327,7 +328,7 @@ class NotificationService {
 
     try {
       // 构建通知内容
-      const senderName = message.fromInfo?.name || '访客';
+      const senderName = message.fromInfo?.name || i18n.t('runtime.chat.visitor', '访客');
       const content = this.truncateContent(message.content, 50);
       
       const notification = new Notification(senderName, {
@@ -414,8 +415,8 @@ class NotificationService {
     }
 
     try {
-      const notification = new Notification('测试通知', {
-        body: '这是一条测试通知，用于验证通知功能是否正常工作。',
+      const notification = new Notification(i18n.t('runtime.notifications.testTitle', '测试通知'), {
+        body: i18n.t('runtime.notifications.testBody', '这是一条测试通知，用于验证通知功能是否正常工作。'),
         icon: '/logo.svg',
         tag: 'test-notification',
         requireInteraction: false,

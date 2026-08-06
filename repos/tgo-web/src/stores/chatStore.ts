@@ -26,6 +26,7 @@ import { useOnboardingStore } from './onboardingStore';
 import { WuKongIMUtils } from '@/services/wukongimApi';
 import { getChannelKey, isSameChannel } from '@/utils/channelUtils';
 import { CHANNEL_TYPE, DEFAULT_CHANNEL_TYPE, MESSAGE_SENDER_TYPE, CHAT_STATUS as CHAT_STATUS_CONST, CHAT_PRIORITY as CHAT_PRIORITY_CONST, STORAGE_KEYS } from '@/constants';
+import i18n from '@/i18n';
 
 // Re-export StreamEndReason for backward compatibility
 export { StreamEndReason } from './messageStore';
@@ -542,7 +543,7 @@ export const useChatStore = create<ChatState>()(
 
             if (message.type === MESSAGE_SENDER_TYPE.VISITOR && channelId) {
               const cachedChannel = channelStore.getChannel(channelId, CHANNEL_TYPE.PERSON);
-              const fallbackName = message.fromInfo?.name || cachedChannel?.name || `访客${String(channelId).slice(-4)}`;
+              const fallbackName = message.fromInfo?.name || cachedChannel?.name || i18n.t('runtime.chat.visitorWithId', { id: String(channelId).slice(-4), defaultValue: '访客{{id}}' });
               const fallbackAvatar = message.fromInfo?.avatar || message.avatar || cachedChannel?.avatar || '';
 
               channelStore.seedChannel(channelId, DEFAULT_CHANNEL_TYPE, {

@@ -3,6 +3,7 @@ import { useChannelStore } from '@/stores/channelStore';
 import type { ChannelInfo, ChannelExtra } from '@/types';
 import { getChannelKey } from '@/utils/channelUtils';
 import { generateDefaultAvatar, hasValidAvatar, type DefaultAvatar } from '@/utils/avatarUtils';
+import i18n from '@/i18n';
 
 /**
  * Props for useChannelDisplay hook
@@ -134,7 +135,7 @@ export const useChannelDisplay = ({
     if (overrideName && overrideName.trim()) return overrideName;
     if (channelInfo?.name) return channelInfo.name;
     // Fallback: "访客" + last 4 chars of channelId
-    return `访客${(channelId || '').slice(-4)}`;
+    return i18n.t('runtime.chat.visitorWithId', { id: (channelId || '').slice(-4), defaultValue: '访客{{id}}' });
   }, [overrideName, channelInfo?.name, channelId]);
 
   const avatar = useMemo(() => {

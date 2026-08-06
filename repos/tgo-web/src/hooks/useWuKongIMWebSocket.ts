@@ -7,6 +7,7 @@ import {
   WsSendResult
 } from '../services/wukongimWebSocket';
 import { WuKongIMApiService } from '../services/wukongimApi';
+import i18n from '@/i18n';
 
 export interface UseWuKongIMWebSocketReturn {
   connectionStatus: ConnectionStatus;
@@ -142,10 +143,10 @@ export const useWuKongIMWebSocket = (): UseWuKongIMWebSocketReturn => {
             return await wukongimWebSocketService.sendMessage(channelId, channelType, payload, clientMsgNo);
           } catch (reconnectError) {
             console.error('🔌 Hook: Force reconnect failed:', reconnectError);
-            throw new Error('连接状态不一致，重连失败，请刷新页面');
+            throw new Error(i18n.t('runtime.errors.connectionInconsistentReconnectFailed', '连接状态不一致，重连失败，请刷新页面'));
           }
         } else {
-          throw new Error('连接状态不一致，请重新登录');
+          throw new Error(i18n.t('runtime.errors.connectionInconsistentRelogin', '连接状态不一致，请重新登录'));
         }
       }
       
@@ -241,7 +242,7 @@ export const useWuKongIMWebSocket = (): UseWuKongIMWebSocketReturn => {
             return await wukongimWebSocketService.sendMessage(channelId, channelType, payload, clientMsgNo);
           } catch (reconnectError) {
             console.error('🔌 MessageSender: Force reconnect failed:', reconnectError);
-            throw new Error('连接状态不一致，重连失败，请刷新页面');
+            throw new Error(i18n.t('runtime.errors.connectionInconsistentReconnectFailed', '连接状态不一致，重连失败，请刷新页面'));
           }
         }
         

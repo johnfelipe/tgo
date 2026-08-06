@@ -12,6 +12,7 @@ import {
   CHAT_PRIORITY as CHAT_PRIORITY_CONST,
   STORAGE_KEYS,
 } from '@/constants';
+import i18n from '@/i18n';
 
 /**
  * Sync Store State Interface
@@ -80,7 +81,7 @@ export const useSyncStore = create<SyncState>()(
           });
         }
 
-        const lastMessage = latestWkMsg ? WuKongIMUtils.extractMessageContent(latestWkMsg) : '暂无消息';
+        const lastMessage = latestWkMsg ? WuKongIMUtils.extractMessageContent(latestWkMsg) : i18n.t('runtime.chat.noMessages', '暂无消息');
         const rawPayload = latestWkMsg?.payload;
         let lastPayload: any = undefined;
         if (typeof rawPayload === 'object' && rawPayload !== null) {
@@ -213,7 +214,7 @@ export const useSyncStore = create<SyncState>()(
           );
         } catch (error) {
           console.error('同步对话失败:', error);
-          const errorMessage = error instanceof Error ? error.message : '同步失败';
+          const errorMessage = error instanceof Error ? error.message : i18n.t('runtime.common.syncFailed', '同步失败');
           setSyncError(errorMessage);
           setSyncing(false);
         }
