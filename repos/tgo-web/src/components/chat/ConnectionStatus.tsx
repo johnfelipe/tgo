@@ -1,5 +1,6 @@
 import React from 'react';
 import { useWuKongIMWebSocket } from '../../hooks/useWuKongIMWebSocket';
+import i18n from '@/i18n';
 
 interface ConnectionStatusProps {
   className?: string;
@@ -26,7 +27,7 @@ export const ConnectionStatus: React.FC<ConnectionStatusProps> = React.memo(({
 
   const getStatusText = () => {
     if (isConnected) return '已连接';
-    if (isConnecting) return '连接中...';
+    if (isConnecting) return i18n.t('chat.status.connecting', '连接中...');
     if (error) return '连接失败';
     return '未连接';
   };
@@ -67,7 +68,7 @@ export const ConnectionStatus: React.FC<ConnectionStatusProps> = React.memo(({
         <button
           onClick={handleRetryConnection}
           className="text-xs text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 underline"
-          title="重新连接"
+          title={i18n.t('chat.status.reconnect', '重新连接')}
         >
           重试
         </button>

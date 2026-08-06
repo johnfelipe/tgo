@@ -14,6 +14,7 @@ import { getFileIcon } from '@/utils/fileIcons';
 import Lightbox from 'yet-another-react-lightbox';
 import Zoom from 'yet-another-react-lightbox/plugins/zoom';
 import 'yet-another-react-lightbox/styles.css';
+import i18n from '@/i18n';
 
 /**
  * RichTextMessage renders text + images grid and optional attached file.
@@ -77,7 +78,7 @@ const RichTextMessage: React.FC<MessageComponentProps> = ({ message, isStaff, on
       if (fileMaybe && typeof fileMaybe === 'object' && (fileMaybe.url || fileMaybe.file_url)) {
         return {
           url: (fileMaybe.url || fileMaybe.file_url) as string,
-          name: fileMaybe.name || fileMaybe.file_name || '未命名文件',
+          name: fileMaybe.name || fileMaybe.file_name || i18n.t('runtime.files.unnamed', '未命名文件'),
           size: typeof fileMaybe.size === 'number' ? fileMaybe.size : (typeof fileMaybe.file_size === 'number' ? fileMaybe.file_size : undefined),
         } as any;
       }
@@ -85,7 +86,7 @@ const RichTextMessage: React.FC<MessageComponentProps> = ({ message, isStaff, on
     if (message.metadata?.file_url || message.metadata?.file_name) {
       return {
         url: message.metadata.file_url || '',
-        name: message.metadata.file_name || '未命名文件',
+        name: message.metadata.file_name || i18n.t('runtime.files.unnamed', '未命名文件'),
         size: typeof message.metadata.file_size === 'number' ? message.metadata.file_size : undefined,
         upload_status: message.metadata.upload_status,
         upload_progress: typeof message.metadata.upload_progress === 'number' ? message.metadata.upload_progress : undefined,
@@ -195,7 +196,7 @@ const RichTextMessage: React.FC<MessageComponentProps> = ({ message, isStaff, on
         </div>
         {richFile.upload_status === 'uploading' && (
           <span className="text-xs text-gray-500 dark:text-gray-400 flex-shrink-0">
-            {typeof richFile.upload_progress === 'number' ? `${richFile.upload_progress}%` : '上传中'}
+            {typeof richFile.upload_progress === 'number' ? `${richFile.upload_progress}%` : i18n.t('chat.messages.image.uploading', '上传中')}
           </span>
         )}
         {richFile.upload_status === 'error' && (
@@ -273,7 +274,7 @@ const RichTextMessage: React.FC<MessageComponentProps> = ({ message, isStaff, on
                 {im.url ? (
                   <img
                     src={im.url}
-                    alt={`图片${idx + 1}`}
+                    alt={i18n.t('chat.messages.image.indexed', { index: idx + 1, defaultValue: '图片{{index}}' })}
                     className="w-[100px] h-[100px] object-cover"
                     loading="lazy"
                   />
@@ -282,7 +283,7 @@ const RichTextMessage: React.FC<MessageComponentProps> = ({ message, isStaff, on
                 )}
                 {im.upload_status === 'uploading' && (
                   <div className="absolute inset-0 bg-black/40 flex items-center justify-center text-white text-xs">
-                    {typeof im.upload_progress === 'number' ? `${im.upload_progress}%` : '上传中'}
+                    {typeof im.upload_progress === 'number' ? `${im.upload_progress}%` : i18n.t('chat.messages.image.uploading', '上传中')}
                   </div>
                 )}
                 {im.upload_status === 'error' && (

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Wrench, ExternalLink } from 'lucide-react';
 import type { AiTool } from '@/types';
+import i18n from '@/i18n';
 
 interface ToolTagProps {
   toolId?: string;
@@ -94,12 +95,12 @@ const ToolTag: React.FC<ToolTagProps> = ({
         ${className}
       `}
       onClick={handleClick}
-      title={resolvedTool ? `${resolvedTool.name} - ${resolvedTool.description}` : (toolId || '未知工具')}
+      title={resolvedTool ? `${resolvedTool.name} - ${resolvedTool.description}` : (toolId || i18n.t('runtime.tools.unknown', '未知工具'))}
     >
       {showIcon && (
         <Wrench className={`${iconSizeClasses[size]} mr-1 ${iconColor}`} />
       )}
-      <span className="font-medium truncate max-w-[9rem]">{resolvedTool ? resolvedTool.name : (toolId || '未知工具')}</span>
+      <span className="font-medium truncate max-w-[9rem]">{resolvedTool ? resolvedTool.name : (toolId || i18n.t('runtime.tools.unknown', '未知工具'))}</span>
       {onClick && resolvedTool && (
         <ExternalLink className={`${iconSizeClasses[size]} ml-1 opacity-60`} />
       )}

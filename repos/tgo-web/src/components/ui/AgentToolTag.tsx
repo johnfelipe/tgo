@@ -1,6 +1,7 @@
 import React from 'react';
 import { Wrench, ExternalLink } from 'lucide-react';
 import type { AgentToolResponse } from '@/types';
+import i18n from '@/i18n';
 
 interface AgentToolTagProps {
   tool: AgentToolResponse;
@@ -43,7 +44,7 @@ const AgentToolTag: React.FC<AgentToolTagProps> = ({
   const formatToolName = (toolName?: string) => {
     const safe = typeof toolName === 'string' ? toolName : '';
     if (!safe) {
-      return { provider: '', name: '', displayName: '工具' };
+      return { provider: '', name: '', displayName: i18n.t('common.tool', '工具') };
     }
     // 如果工具名称包含冒号，显示冒号后的部分作为主要名称
     if (safe.includes(':')) {
@@ -72,8 +73,8 @@ const AgentToolTag: React.FC<AgentToolTagProps> = ({
   const { provider, displayName } = formatToolName(tool?.tool_name);
   // Prefer API title/name over generic fallback label when tool_name is missing
   const titleFromApi = (tool as any)?.title || (tool as any)?.name;
-  const baseFromToolName = displayName && displayName !== '工具' ? displayName : undefined;
-  const finalDisplayName = titleFromApi || baseFromToolName || (tool as any)?.id || '工具';
+  const baseFromToolName = displayName && displayName !== i18n.t('common.tool', '工具') ? displayName : undefined;
+  const finalDisplayName = titleFromApi || baseFromToolName || (tool as any)?.id || i18n.t('common.tool', '工具');
   const providerDisplay = (tool as any)?.tool_server?.short_no || (tool as any)?.tool_source_type || provider;
 
   const handleClick = () => {
@@ -92,7 +93,7 @@ const AgentToolTag: React.FC<AgentToolTagProps> = ({
         ${className}
       `}
       onClick={handleClick}
-      title={`${tool?.tool_name || '工具'}${tool?.enabled ? ' (已启用)' : ' (已禁用)'}`}
+      title={`${tool?.tool_name || i18n.t('common.tool', '工具')} (${tool?.enabled ? i18n.t('runtime.common.enabled', '已启用') : i18n.t('runtime.common.disabled', '已禁用')})`}
     >
       {showIcon && (
         <Wrench className={`${iconSizeClasses[size]} mr-1 ${iconColor}`} />

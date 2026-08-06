@@ -6,6 +6,7 @@ import { parseOpenAPISchema, getMethodColorClass, type ParsedEndpoint, type Auto
 import AuthMethodModal, { type AuthConfig } from './AuthMethodModal';
 import ApiTestModal from './ApiTestModal';
 import type { ToolCategory } from '@/types';
+import i18n from '@/i18n';
 
 interface CreateCustomToolModalProps {
   isOpen: boolean;
@@ -37,7 +38,7 @@ interface SchemaTemplate {
 // 预定义的Schema模板
 const SCHEMA_TEMPLATES: SchemaTemplate[] = [
   {
-    name: '天气(JSON)',
+    name: i18n.t('tools.customTool.templates.weatherJson', '天气(JSON)'),
     content: `{
   "openapi": "3.1.0",
   "info": {
@@ -76,7 +77,7 @@ const SCHEMA_TEMPLATES: SchemaTemplate[] = [
 }`
   },
   {
-    name: '宠物商店(YAML)',
+    name: i18n.t('tools.customTool.templates.petstoreYaml', '宠物商店(YAML)'),
     content: `# Taken from https://github.com/OAI/OpenAPI-Specification/blob/main/examples/v3.0/petstore.yaml
 
 openapi: "3.0.0"
@@ -194,7 +195,7 @@ components:
           type: string`
   },
   {
-    name: '用户管理API (复杂示例)',
+    name: i18n.t('tools.customTool.templates.userManagement', '用户管理API (复杂示例)'),
     content: `{
   "openapi": "3.0.3",
   "info": {
@@ -382,7 +383,7 @@ components:
 }`
   },
   {
-    name: 'API鉴权示例 (自动检测)',
+    name: i18n.t('tools.customTool.templates.apiAuth', 'API鉴权示例 (自动检测)'),
     content: `{
   "openapi": "3.0.3",
   "info": {
@@ -484,7 +485,7 @@ components:
 }`
   },
   {
-    name: '空白模版',
+    name: i18n.t('tools.customTool.templates.blank', '空白模版'),
     content: `{
   "openapi": "3.1.0",
   "info": {
@@ -582,14 +583,14 @@ const CreateCustomToolModal: React.FC<CreateCustomToolModalProps> = ({
             setAuthConfig(autoAuthConfig);
 
             // 显示自动检测成功的提示
-            const authTypeText = endpointWithAuth.autoDetectedAuth.type === 'header' ? '请求头' : '查询参数';
-            const sourceText = endpointWithAuth.autoDetectedAuth.source === 'operation' ? '操作级别' : '全局级别';
+            const authTypeText = endpointWithAuth.autoDetectedAuth.type === 'header' ? i18n.t('tools.customTool.auth.header', '请求头') : i18n.t('tools.customTool.auth.queryParam', '查询参数');
+            const sourceText = endpointWithAuth.autoDetectedAuth.source === 'operation' ? i18n.t('tools.customTool.auth.operationLevel', '操作级别') : i18n.t('tools.customTool.auth.globalLevel', '全局级别');
 
             setTimeout(() => {
               showToast(
                 'success',
-                '鉴权自动配置',
-                `已从OpenAPI规范检测到${authTypeText}鉴权 (${sourceText})`
+                i18n.t('tools.customTool.auth.autoConfigured', '鉴权自动配置'),
+                i18n.t('tools.customTool.auth.detectedFromSpec', { authType: authTypeText, source: sourceText, defaultValue: '已从OpenAPI规范检测到{{authType}}鉴权 ({{source}})' })
               );
             }, 500); // 延迟显示，避免与解析成功提示冲突
           }
@@ -619,13 +620,13 @@ const CreateCustomToolModal: React.FC<CreateCustomToolModalProps> = ({
     const newErrors: FormErrors = {};
     
     if (!formData.name.trim()) {
-      newErrors.name = '请输入工具名称';
+      newErrors.name = i18n.t('tools.customTool.errors.nameRequired', '请输入工具名称');
     } else if (formData.name.length > 50) {
-      newErrors.name = '工具名称不能超过50个字符';
+      newErrors.name = i18n.t('tools.customTool.errors.nameTooLong', '工具名称不能超过50个字符');
     }
     
     if (!formData.schema.trim()) {
-      newErrors.schema = '请输入Schema配置';
+      newErrors.schema = i18n.t('tools.customTool.errors.schemaRequired', '请输入Schema配置');
     }
     
     setErrors(newErrors);
@@ -652,16 +653,16 @@ const CreateCustomToolModal: React.FC<CreateCustomToolModalProps> = ({
         description: formData.description,
         category: formData.category,
         endpoint: formData.endpoint,
-        author: '自定义',
+        author: i18n.t('tools.customTool.custom', '自定义'),
         tags: formData.tags,
         version: 'v1.0.0'
       });
       
-      showToast('success', '创建成功', `自定义工具 "${formData.name}" 已创建`);
+      showToast('success', i18n.t('runtime.toast.createSuccess', '创建成功'), i18n.t('tools.customTool.createdMessage', { name: formData.name, defaultValue: '自定义工具 "{{name}}" 已创建' }));
       handleClose();
     } catch (error) {
       console.error('创建自定义工具失败:', error);
-      showToast('error', '创建失败', '创建自定义工具时发生错误，请重试');
+      showToast('error', i18n.t('runtime.toast.createFailed', '创建失败'), i18n.t('tools.customTool.errors.createFailed', '创建自定义工具时发生错误，请重试'));
     } finally {
       setIsCreating(false);
     }
@@ -730,15 +731,18 @@ const CreateCustomToolModal: React.FC<CreateCustomToolModalProps> = ({
 
     if (authConfig.type === 'none') {
       if (autoAuth && autoAuth.type !== 'none') {
-        return `自动检测: ${autoAuth.type === 'header' ? '请求头' : '查询参数'}`;
+        return i18n.t('tools.customTool.auth.autoDetected', {
+          source: autoAuth.type === 'header' ? i18n.t('tools.customTool.auth.header', '请求头') : i18n.t('tools.customTool.auth.queryParam', '查询参数'),
+          defaultValue: '自动检测: {{source}}',
+        });
       }
-      return '无';
+      return i18n.t('tools.customTool.auth.none', '无');
     } else if (authConfig.type === 'header') {
-      return `请求头 (${authConfig.headerPrefix?.toUpperCase()})`;
+      return i18n.t('tools.customTool.auth.headerWithPrefix', { prefix: authConfig.headerPrefix?.toUpperCase(), defaultValue: '请求头 ({{prefix}})' });
     } else if (authConfig.type === 'query') {
-      return '查询参数';
+      return i18n.t('tools.customTool.auth.queryParam', '查询参数');
     }
-    return '无';
+    return i18n.t('tools.customTool.auth.none', '无');
   };
 
   // 将自动检测的鉴权转换为AuthConfig
@@ -803,7 +807,7 @@ const CreateCustomToolModal: React.FC<CreateCustomToolModalProps> = ({
                 className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200 ${
                   errors.name ? 'border-red-500 bg-red-50' : 'border-gray-300 hover:border-gray-400'
                 }`}
-                placeholder="输入工具名称"
+                placeholder={i18n.t('tools.customTool.namePlaceholder', '输入工具名称')}
                 disabled={isCreating}
                 maxLength={50}
               />
@@ -867,7 +871,7 @@ const CreateCustomToolModal: React.FC<CreateCustomToolModalProps> = ({
                 className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all duration-200 resize-none font-mono text-sm ${
                   errors.schema ? 'border-red-500 bg-red-50' : 'border-gray-300 hover:border-gray-400'
                 }`}
-                placeholder="输入OpenAPI Schema配置..."
+                placeholder={i18n.t('tools.customTool.schemaPlaceholder', '输入OpenAPI Schema配置...')}
                 disabled={isCreating}
               />
               {errors.schema && (

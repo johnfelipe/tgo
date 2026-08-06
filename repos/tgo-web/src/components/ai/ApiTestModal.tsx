@@ -408,16 +408,19 @@ const ApiTestModal: React.FC<ApiTestModalProps> = ({
     let baseText = '';
     if (authConfig.type === 'none') {
       if (autoAuth && autoAuth.type !== 'none') {
-        baseText = `自动检测: ${autoAuth.type === 'header' ? '请求头' : '查询参数'}`;
+        baseText = t('tools.customTool.auth.autoDetected', {
+          source: autoAuth.type === 'header' ? t('tools.customTool.auth.header', '请求头') : t('tools.customTool.auth.queryParam', '查询参数'),
+          defaultValue: '自动检测: {{source}}',
+        });
       } else {
-        baseText = '无';
+        baseText = t('tools.customTool.auth.none', '无');
       }
     } else if (authConfig.type === 'header') {
-      baseText = `请求头 (${authConfig.headerPrefix?.toUpperCase()})`;
+      baseText = t('tools.customTool.auth.headerWithPrefix', { prefix: authConfig.headerPrefix?.toUpperCase(), defaultValue: '请求头 ({{prefix}})' });
     } else if (authConfig.type === 'query') {
-      baseText = '查询参数';
+      baseText = t('tools.customTool.auth.queryParam', '查询参数');
     } else {
-      baseText = '无';
+      baseText = t('tools.customTool.auth.none', '无');
     }
 
     return baseText;
@@ -597,7 +600,7 @@ const ApiTestModal: React.FC<ApiTestModalProps> = ({
                             onChange={(e) => handleParameterChange(index, e.target.value)}
                             className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm"
                           >
-                            <option value="">{t('agents.modal.apiTest.placeholders.select', '请选择')}</option>
+                            <option value="">{t('agents.modal.apiTest.placeholders.select', t('common.pleaseSelect', '请选择'))}</option>
                             {param.schema.enum.map((option, optIndex) => (
                               <option key={optIndex} value={option}>{option}</option>
                             ))}

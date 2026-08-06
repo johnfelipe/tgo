@@ -1,6 +1,7 @@
 import React from 'react';
 import Icon from '../ui/Icon';
 import Button from '../ui/Button';
+import i18n from '@/i18n';
 
 interface FilterOption {
   value: string;
@@ -26,16 +27,16 @@ interface KnowledgeBaseFiltersProps {
 
 // Mock data for filters (since we don't have the original constants)
 const FILTER_OPTIONS: FilterOption[] = [
-  { value: 'all', label: '全部状态' },
-  { value: 'published', label: '已发布' },
-  { value: 'draft', label: '草稿' },
-  { value: 'archived', label: '已归档' }
+  { value: 'all', label: i18n.t('knowledge.list.filters.allStatuses', '全部状态') },
+  { value: 'published', label: i18n.t('knowledge.status.published', '已发布') },
+  { value: 'draft', label: i18n.t('knowledge.status.draft', '草稿') },
+  { value: 'archived', label: i18n.t('knowledge.status.archived', '已归档') }
 ];
 
 const QUICK_FILTERS: QuickFilter[] = [
-  { id: 'recent', label: '最近更新' },
-  { id: 'popular', label: '热门' },
-  { id: 'mine', label: '我的' }
+  { id: 'recent', label: i18n.t('knowledge.list.filters.recentlyUpdated', '最近更新') },
+  { id: 'popular', label: i18n.t('knowledge.list.filters.popular', '热门') },
+  { id: 'mine', label: i18n.t('knowledge.list.filters.mine', '我的') }
 ];
 
 /**
@@ -69,7 +70,7 @@ const KnowledgeBaseFilters: React.FC<KnowledgeBaseFiltersProps> = ({
         <div className="relative flex-grow max-w-xs">
           <input 
             type="text" 
-            placeholder="搜索知识库..." 
+            placeholder={i18n.t('knowledge.list.searchPlaceholder', '搜索知识库...')} 
             value={searchQuery}
             onChange={handleSearchChange}
             className="w-full pl-9 pr-3 py-1.5 text-sm border border-gray-300/70 rounded-md focus:outline-none focus:ring-1 focus:ring-blue-500 focus:border-blue-500 bg-white/80"

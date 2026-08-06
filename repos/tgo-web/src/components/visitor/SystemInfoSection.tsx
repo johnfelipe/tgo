@@ -168,6 +168,18 @@ const formatLanguageCode = (code?: string | null, uiLang: string = 'zh-CN'): str
   if (!code || code.trim() === '') return '-';
   
   const trimmedCode = code.trim();
+
+  // 优先使用浏览器内置的 Intl.DisplayNames，以支持内置映射表之外的界面语言
+  try {
+    const intlDisplayNames = new Intl.DisplayNames([uiLang], { type: 'language' });
+    const displayName = intlDisplayNames.of(trimmedCode);
+    if (displayName && displayName !== trimmedCode) {
+      return displayName;
+    }
+  } catch {
+    // Intl.DisplayNames 不支持该语言代码
+  }
+
   const displayNames = getLanguageDisplayNames(uiLang);
   
   // 先尝试精确匹配
@@ -182,17 +194,6 @@ const formatLanguageCode = (code?: string | null, uiLang: string = 'zh-CN'): str
   );
   if (matchedKey) {
     return displayNames[matchedKey];
-  }
-  
-  // 如果都没匹配到，尝试使用浏览器内置的 Intl.DisplayNames
-  try {
-    const intlDisplayNames = new Intl.DisplayNames([uiLang], { type: 'language' });
-    const displayName = intlDisplayNames.of(trimmedCode);
-    if (displayName && displayName !== trimmedCode) {
-      return displayName;
-    }
-  } catch {
-    // Intl.DisplayNames 不支持该语言代码
   }
   
   // 最后返回原始代码

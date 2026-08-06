@@ -56,7 +56,7 @@ const useSearchFiltering = (chats: Chat[], searchQuery: string) => {
     const lowerQuery = searchQuery.toLowerCase();
     return chats.filter((chat: Chat) => {
       const baseId = chat.channelId || chat.id;
-      const name = (chat.channelInfo?.name || `访客${String(baseId).slice(-4)}`).toLowerCase();
+      const name = (chat.channelInfo?.name || i18n.t('runtime.chat.visitorWithId', { id: String(baseId).slice(-4), defaultValue: '访客{{id}}' })).toLowerCase();
       return name.includes(lowerQuery) || chat.lastMessage.toLowerCase().includes(lowerQuery);
     });
   }, [chats, searchQuery]);
@@ -74,6 +74,7 @@ const sortChatsByTimestamp = (chats: Chat[]): Chat[] => {
 };
 
 import { normalizeTagHex, hexToRgba } from '@/utils/tagUtils';
+import i18n from '@/i18n';
 
 type StoredVisitorTag = {
   id: string;
@@ -860,7 +861,7 @@ const ChatListComponent: React.FC<ChatListProps> = ({
     if (!searchQuery.trim()) return recentVisitors;
     const lowerQuery = searchQuery.toLowerCase();
     return recentVisitors.filter(v => {
-      const name = (v.name || v.display_nickname || v.nickname_zh || v.nickname || `访客${String(v.id).slice(-4)}`).toLowerCase();
+      const name = (v.name || v.display_nickname || v.nickname_zh || v.nickname || i18n.t('runtime.chat.visitorWithId', { id: String(v.id).slice(-4), defaultValue: '访客{{id}}' })).toLowerCase();
       return name.includes(lowerQuery);
     });
   }, [recentVisitors, searchQuery]);
@@ -1085,7 +1086,7 @@ const ChatListComponent: React.FC<ChatListProps> = ({
         counts={counts}
       />
 
-      {/* "我的" tab 标签筛选 */}
+      {/* t('knowledge.list.filters.mine', '我的') tab 标签筛选 */}
       {activeTab === 'mine' && (
         <div className="px-4 py-2 border-b border-gray-200/60 dark:border-gray-700/60 bg-white/90 dark:bg-gray-800/90 backdrop-blur-lg">
           <div ref={tagFilterRef} className="relative z-40">

@@ -2,6 +2,7 @@ import React from 'react';
 import { Wrench } from 'lucide-react';
 import ToolTag from './ToolTag';
 import type { AiTool } from '@/types';
+import i18n from '@/i18n';
 
 interface ToolsListProps {
   toolIds: string[];
@@ -29,7 +30,7 @@ const ToolsList: React.FC<ToolsListProps> = ({
   showIcon = true,
   maxDisplay,
   className = '',
-  emptyText = '未关联工具',
+  emptyText = i18n.t('tools.tools.notLinked', '未关联工具'),
   showLabel = false
 }) => {
   // 如果没有关联工具，显示空状态

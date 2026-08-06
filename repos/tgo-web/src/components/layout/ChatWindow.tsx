@@ -148,7 +148,7 @@ const ChatWindow: React.FC<ChatWindowProps> = React.memo(({ activeChat, onSendMe
             onSendMessage?.(message);
           } catch (e: any) {
             const errorKey = 'chat.send.agentErrorLog';
-            const errorDefault = 'AI员工消息发送失败';
+            const errorDefault = t('chat.send.aiAgentFailed', 'AI员工消息发送失败');
             console.error(t(errorKey, errorDefault), e);
             showApiError(showToast, e);
           }

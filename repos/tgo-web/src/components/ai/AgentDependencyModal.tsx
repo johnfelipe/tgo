@@ -183,7 +183,7 @@ const AgentDependencyModal: React.FC<AgentDependencyModalProps> = ({
                       安装并招聘中...
                     </>
                   ) : (
-                    '确认招聘'
+                    i18n.t('agents.store.confirmHire', '确认招聘')
                   )}
                 </button>
               </div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { GitBranch, ExternalLink } from 'lucide-react';
+import i18n from '@/i18n';
 
 interface WorkflowTagProps {
   workflow: {
@@ -76,7 +77,7 @@ const WorkflowTag: React.FC<WorkflowTagProps> = ({
         ${className}
       `}
       onClick={handleClick}
-      title={`${workflow.name}${isEnabled ? ' (已启用)' : ' (已禁用)'}`}
+      title={`${workflow.name} (${isEnabled ? i18n.t('runtime.common.enabled', '已启用') : i18n.t('runtime.common.disabled', '已禁用')})`}
     >
       {showIcon && (
         <GitBranch className={`${iconSizeClasses[size]} mr-1 ${iconColor}`} />

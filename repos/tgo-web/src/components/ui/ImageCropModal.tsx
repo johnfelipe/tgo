@@ -1,13 +1,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import Cropper, { Area } from 'react-easy-crop';
+import i18n from '@/i18n';
 
 interface ImageCropModalProps {
   isOpen: boolean;
   imageSrc: string; // object URL or data URL
   aspect?: number; // default 1
   mimeType?: string; // default 'image/png'
-  title?: string; // modal title, default '裁剪图片'
+  title?: string; // modal title, default i18n.t('visitor.avatar.crop.title', '裁剪图片')
   onCancel: () => void;
   onConfirm: (blob: Blob, dataUrl: string) => void;
 }
@@ -29,7 +30,7 @@ async function cropImageToBlob(
 
   const canvas = document.createElement('canvas');
   const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('无法创建画布上下文');
+  if (!ctx) throw new Error(i18n.t('visitor.avatar.crop.canvasError', '无法创建画布上下文'));
 
   const { width, height, x, y } = cropPixels;
   canvas.width = Math.max(1, Math.floor(width));
@@ -60,7 +61,7 @@ const ImageCropModal: React.FC<ImageCropModalProps> = ({
   imageSrc,
   aspect = 1,
   mimeType = 'image/png',
-  title = '裁剪图片',
+  title = i18n.t('visitor.avatar.crop.title', '裁剪图片'),
   onCancel,
   onConfirm,
 }) => {
@@ -98,11 +99,11 @@ const ImageCropModal: React.FC<ImageCropModalProps> = ({
 
   const handleConfirm = useCallback(async () => {
     try {
-      if (!croppedAreaPixels) throw new Error('请先调整裁剪区域');
+      if (!croppedAreaPixels) throw new Error(i18n.t('visitor.avatar.crop.adjustFirst', '请先调整裁剪区域'));
       const { blob, dataUrl } = await cropImageToBlob(imageSrc, croppedAreaPixels, mimeType);
       onConfirm(blob, dataUrl);
     } catch (err) {
-      alert((err as Error)?.message || '裁剪失败，请重试');
+      alert((err as Error)?.message || i18n.t('visitor.avatar.crop.failed', '裁剪失败，请重试'));
     }
   }, [croppedAreaPixels, imageSrc, mimeType, onConfirm]);
 
@@ -152,7 +153,7 @@ const ImageCropModal: React.FC<ImageCropModalProps> = ({
               <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">预览（1:1）</div>
               <div className="w-24 h-24 border dark:border-gray-600 rounded-md overflow-hidden bg-gray-50 dark:bg-gray-700 flex items-center justify-center">
                 {previewDataUrl ? (
-                  <img src={previewDataUrl} alt="预览" className="w-full h-full object-cover" />
+                  <img src={previewDataUrl} alt={i18n.t('common.preview', '预览')} className="w-full h-full object-cover" />
                 ) : (
                   <span className="text-gray-400 dark:text-gray-500 text-xs">暂无</span>
                 )}

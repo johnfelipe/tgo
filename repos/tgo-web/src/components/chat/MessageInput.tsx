@@ -26,6 +26,7 @@ import { APIError } from '@/services/api';
 
 import { Smile, Scissors, Image as ImageIcon, Folder, Pause, Loader2, UserPlus } from 'lucide-react';
 import ChatToolbarPluginButtons from '../plugin/ChatToolbarPluginButtons';
+import i18n from '@/i18n';
 
 /**
  * Extract error message from error object (supports APIError, WsSendError and generic Error)
@@ -52,7 +53,7 @@ const getErrorMessage = (
   if (t && fallbackKey && fallbackDefault) {
     return t(fallbackKey, fallbackDefault);
   }
-  return '上传失败';
+  return i18n.t('runtime.toast.uploadFailed', '上传失败');
 };
 
 interface MessageInputProps {
@@ -795,7 +796,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
       const localMessage: Message = {
         id: nowId,
         type: 'staff',
-        content: '[图片]',
+        content: t('runtime.chat.imagePlaceholder', '[图片]'),
         timestamp: new Date().toISOString(),
         messageId: nowId,
         clientMsgNo: nowId,
@@ -838,7 +839,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
 
         const payload = {
           type: MessagePayloadType.IMAGE,
-          content: '[图片]',
+          content: t('runtime.chat.imagePlaceholder', '[图片]'),
           url: toAbsoluteApiUrl(res.file_url),
           width,
           height,
@@ -866,7 +867,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
           await sendWsMessage(channelId, channelType, payload, nowId);
           updateMessageByClientMsgNo(nowId, { metadata: { ws_sent: true, ws_send_error: false } });
         } catch (err) {
-          const errMsg = getErrorMessage(err, t, 'chat.input.errors.websocketFailed', 'WebSocket 发送失败，请检查网络连接');
+          const errMsg = getErrorMessage(err, t, 'chat.input.errors.websocketFailed', t('chat.send.wsFailed', 'WebSocket 发送失败，请检查网络连接'));
           updateMessageByClientMsgNo(nowId, { metadata: { ws_send_error: true, error_text: errMsg } });
           showApiError(showToast, err);
         }
@@ -901,7 +902,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
       const localMessage: Message = {
         id: nowId,
         type: 'staff',
-        content: '[文件]',
+        content: t('chat.messages.file.placeholder', '[文件]'),
         timestamp: new Date().toISOString(),
         messageId: nowId,
         clientMsgNo: nowId,
@@ -945,7 +946,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
 
         const payload = {
           type: MessagePayloadType.FILE,
-          content: '[文件]',
+          content: t('chat.messages.file.placeholder', '[文件]'),
           url: fileUrl,
           name: f.name,
           size: f.size,
@@ -968,11 +969,11 @@ const MessageInput: React.FC<MessageInputProps> = ({
               return;
             }
           }
-          if (!isConnected) throw new Error(t('chat.input.errors.websocketNotConnected.file', 'WebSocket 未连接，无法发送文件消息'));
+          if (!isConnected) throw new Error(t('chat.input.errors.websocketNotConnected.file', t('chat.input.errors.websocketNotConnected.file', 'WebSocket 未连接，无法发送文件消息')));
           await sendWsMessage(channelId, channelType, payload, nowId);
           updateMessageByClientMsgNo(nowId, { metadata: { ws_sent: true, ws_send_error: false } });
         } catch (err) {
-          const errMsg = getErrorMessage(err, t, 'chat.input.errors.websocketFailed', 'WebSocket 发送失败，请检查网络连接');
+          const errMsg = getErrorMessage(err, t, 'chat.input.errors.websocketFailed', t('chat.send.wsFailed', 'WebSocket 发送失败，请检查网络连接'));
           updateMessageByClientMsgNo(nowId, { metadata: { ws_send_error: true, error_text: errMsg } });
           showApiError(showToast, err);
         }
@@ -1084,7 +1085,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
         await sendWsMessage(channelId, channelType, payload, nowId);
         updateMessageByClientMsgNo(nowId, { metadata: { ws_sent: true, ws_send_error: false } });
       } catch (err) {
-        const errMsg = getErrorMessage(err, t, 'chat.input.errors.websocketFailed', 'WebSocket 发送失败，请检查网络连接');
+        const errMsg = getErrorMessage(err, t, 'chat.input.errors.websocketFailed', t('chat.send.wsFailed', 'WebSocket 发送失败，请检查网络连接'));
         updateMessageByClientMsgNo(nowId, { metadata: { ws_send_error: true, error_text: errMsg } });
         showApiError(showToast, err);
       }
@@ -1202,7 +1203,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
       await sendWsMessage(channelId, channelType, payload, nowId);
       updateMessageByClientMsgNo(nowId, { metadata: { ws_sent: true, ws_send_error: false } });
     } catch (err) {
-      const errMsg = getErrorMessage(err, t, 'chat.input.errors.websocketFailed', 'WebSocket 发送失败，请检查网络连接');
+      const errMsg = getErrorMessage(err, t, 'chat.input.errors.websocketFailed', t('chat.send.wsFailed', 'WebSocket 发送失败，请检查网络连接'));
       updateMessageByClientMsgNo(nowId, { metadata: { ws_send_error: true, error_text: errMsg } });
       showApiError(showToast, err);
     }
@@ -1491,7 +1492,7 @@ const MessageInput: React.FC<MessageInputProps> = ({
                     )}
                     {it.status === 'error' && (
                       <div className="absolute inset-0 bg-red-500/20 flex items-center justify-center text-red-700 text-xs text-center px-1 leading-5">
-                        {t('chat.input.upload.failed', '上传失败')}
+                        {t('chat.input.upload.failed', t('runtime.toast.uploadFailed', '上传失败'))}
                       </div>
                     )}
                     <button

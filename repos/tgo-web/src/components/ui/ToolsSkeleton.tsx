@@ -4,6 +4,7 @@
  */
 
 import React from 'react';
+import i18n from '@/i18n';
 
 /**
  * Single tool card skeleton
@@ -209,8 +210,8 @@ interface AiToolsEmptyStateProps {
 }
 
 export const AiToolsEmptyState: React.FC<AiToolsEmptyStateProps> = ({ 
-  title = "未找到相关工具",
-  description = "尝试调整搜索关键词或选择不同的分类",
+  title = i18n.t('tools.tools.emptyTitle', '未找到相关工具'),
+  description = i18n.t('tools.tools.emptyHint', '尝试调整搜索关键词或选择不同的分类'),
   showSearchIcon = true
 }) => {
   return (

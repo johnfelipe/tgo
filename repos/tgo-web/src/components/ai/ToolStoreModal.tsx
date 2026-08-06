@@ -43,10 +43,10 @@ const ToolStoreModal: React.FC<ToolStoreModalProps> = ({ isOpen, onClose }) => {
       { 
         id: 'all', 
         slug: 'all', 
-        name_zh: '全部工具', 
+        name_zh: t('tools.store.allTools', '全部工具'), 
         name_en: 'All Tools', 
         icon: 'Grid3X3', 
-        label: '全部工具' 
+        label: t('tools.store.allTools', '全部工具') 
       },
       ...data.map((cat: any) => ({
         id: cat.id,

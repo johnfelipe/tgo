@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
+import i18n from '@/i18n';
 
 export interface EmojiPickerPopoverProps {
   anchorRef: React.RefObject<HTMLElement | null> | React.RefObject<HTMLButtonElement | null>;
@@ -21,16 +22,16 @@ const TABS_BAR_HEIGHT = 56;
 type CategoryKey = 'smileys' | 'animals' | 'food' | 'activities' | 'travel' | 'objects' | 'symbols' | 'flags';
 
 const CATEGORY_LIST: { key: CategoryKey; label: string; icon: string }[] = [
-  { key: 'smileys', label: '表情', icon: '😊' },
-  { key: 'animals', label: '动物', icon: '🐻' },
-  { key: 'food', label: '美食', icon: '🍔' },
-  { key: 'activities', label: '活动', icon: '⚽️' },
-  { key: 'travel', label: '旅行', icon: '🚗' },
-  { key: 'objects', label: '物品', icon: '🔧' },
-  { key: 'symbols', label: '符号', icon: '🔣' },
+  { key: 'smileys', label: i18n.t('chat.emoji.categories.smileys', '表情'), icon: '😊' },
+  { key: 'animals', label: i18n.t('chat.emoji.categories.animals', '动物'), icon: '🐻' },
+  { key: 'food', label: i18n.t('chat.emoji.categories.food', '美食'), icon: '🍔' },
+  { key: 'activities', label: i18n.t('chat.emoji.categories.activities', '活动'), icon: '⚽️' },
+  { key: 'travel', label: i18n.t('chat.emoji.categories.travel', '旅行'), icon: '🚗' },
+  { key: 'objects', label: i18n.t('chat.emoji.categories.objects', '物品'), icon: '🔧' },
+  { key: 'symbols', label: i18n.t('chat.emoji.categories.symbols', '符号'), icon: '🔣' },
 
 
-  { key: 'flags', label: '旗帜', icon: '🏳️' },
+  { key: 'flags', label: i18n.t('chat.emoji.categories.flags', '旗帜'), icon: '🏳️' },
 ];
 
 const EMOJI_DATA: Record<CategoryKey, string> = {
@@ -115,7 +116,7 @@ const EmojiPickerPopover: React.FC<EmojiPickerPopoverProps> = ({
                 key={emoji}
                 className="h-9 w-9 flex items-center justify-center rounded hover:bg-gray-100 dark:hover:bg-gray-800"
                 onClick={() => onSelect(emoji)}
-                aria-label={`插入 ${emoji}`}
+                aria-label={i18n.t('chat.emoji.insert', { emoji, defaultValue: '插入 {{emoji}}' })}
               >
                 <span>{emoji}</span>
               </button>

@@ -6,6 +6,7 @@ import Badge from '../ui/Badge';
 import { getTagClasses } from '@/utils/tagColors';
 import { KNOWLEDGE_BASE_STATUS } from '@/constants/knowledgeBase';
 import type { KnowledgeBaseItem } from '@/types';
+import i18n from '@/i18n';
 
 interface KnowledgeBaseRowProps {
   knowledgeBase: KnowledgeBaseItem;
@@ -102,7 +103,7 @@ const KnowledgeBaseRow: React.FC<KnowledgeBaseRowProps> = ({ knowledgeBase, onAc
           variant="icon"
           icon="Share2"
           size="sm"
-          title="分享"
+          title={i18n.t('common.share', '分享')}
           className="text-gray-400 hover:text-blue-600"
           onClick={() => handleAction('share')}
         />

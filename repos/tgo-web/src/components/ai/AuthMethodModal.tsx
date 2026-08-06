@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { X, HelpCircle } from 'lucide-react';
+import i18n from '@/i18n';
 
 /**
  * 鉴权类型枚举
@@ -93,10 +94,10 @@ const AuthMethodModal: React.FC<AuthMethodModalProps> = ({
       } else if (headerPrefix === 'bearer') {
         return 'Bearer <token>';
       } else {
-        return '输入 API Key';
+        return i18n.t('agents.authMethod.apiKeyPlaceholder', '输入 API Key');
       }
     } else if (authType === 'query') {
-      return '输入 API Key';
+      return i18n.t('agents.authMethod.apiKeyPlaceholder', '输入 API Key');
     }
     return '';
   };
@@ -271,7 +272,7 @@ const AuthMethodModal: React.FC<AuthMethodModalProps> = ({
             </div>
           )}
 
-          {/* 键和值输入 - 仅在非"无"类型时显示 */}
+          {/* 键和值输入 - 仅在非i18n.t('tools.customTool.auth.none', '无')类型时显示 */}
           {authType !== 'none' && (
             <>
               {/* 键 */}

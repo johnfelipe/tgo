@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { ChevronDown, Check, Plus } from 'lucide-react';
+import i18n from '@/i18n';
 
 export interface SelectOption {
   value: string;
@@ -39,13 +40,13 @@ const Select: React.FC<SelectProps> = ({
   value,
   onChange,
   options,
-  placeholder = '请选择',
+  placeholder = i18n.t('common.pleaseSelect', '请选择'),
   disabled = false,
   className = '',
   showAddProvider = false,
   onAddProvider,
-  addProviderLabel = '+ 添加供应商',
-  emptyMessage = '暂无可用选项',
+  addProviderLabel = i18n.t('settings.providers.addProviderOption', '+ 添加供应商'),
+  emptyMessage = i18n.t('common.noOptions', '暂无可用选项'),
   onOpen,
   isLoading = false,
   loadingText = '加载中...',

@@ -6,6 +6,7 @@
 import React, { ReactNode } from 'react';
 import { Eye, Trash2, Edit, Plus, Check, Shield } from 'lucide-react';
 import { generateDefaultAvatar } from '@/utils/avatarUtils';
+import i18n from '@/i18n';
 
 /**
  * Base card item interface
@@ -171,7 +172,7 @@ export function BaseCard<T extends BaseCardItem>({
                 {displayName}
               </h3>
               {item.verified && (
-                <div title="已验证">
+                <div title={i18n.t('common.verified', '已验证')}>
                   <Shield className="w-3 h-3 text-blue-500 flex-shrink-0" />
                 </div>
               )}
@@ -250,7 +251,7 @@ export function BaseCard<T extends BaseCardItem>({
                 title={action.label}
               >
                 {action.icon}
-                <span>{action.loading ? '处理中...' : action.label}</span>
+                <span>{action.loading ? i18n.t('common.processing', '处理中...') : action.label}</span>
               </button>
             ))}
           </div>

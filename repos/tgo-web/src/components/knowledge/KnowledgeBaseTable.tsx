@@ -3,6 +3,7 @@ import Icon from '../ui/Icon';
 import Button from '../ui/Button';
 import { getTagClasses } from '@/utils/tagColors';
 import type { KnowledgeBaseItem } from '@/types';
+import i18n from '@/i18n';
 
 type SortColumn = 'title' | 'updatedAt' | 'views' | 'status';
 type SortDirection = 'asc' | 'desc';
@@ -61,11 +62,11 @@ const KnowledgeBaseTable: React.FC<KnowledgeBaseTableProps> = ({
   const getStatusText = (status: string): string => {
     switch (status) {
       case 'published':
-        return '已发布';
+        return i18n.t('knowledge.status.published', '已发布');
       case 'draft':
-        return '草稿';
+        return i18n.t('knowledge.status.draft', '草稿');
       case 'archived':
-        return '已归档';
+        return i18n.t('knowledge.status.archived', '已归档');
       default:
         return '未知';
     }
@@ -81,7 +82,7 @@ const KnowledgeBaseTable: React.FC<KnowledgeBaseTableProps> = ({
         <div className="text-center text-gray-500">
           <Icon name="FolderOpen" size={48} className="mx-auto mb-4 text-gray-300" />
           <h3 className="text-lg font-medium text-gray-900 mb-2">暂无知识库</h3>
-          <p>点击"新建知识库"按钮开始创建您的第一个知识库</p>
+          <p>点击i18n.t('knowledge.list.createButton', '新建知识库')按钮开始创建您的第一个知识库</p>
         </div>
       </div>
     );
@@ -197,7 +198,7 @@ const KnowledgeBaseTable: React.FC<KnowledgeBaseTableProps> = ({
                 variant="icon"
                 icon="Share"
                 size="sm"
-                title="分享"
+                title={i18n.t('common.share', '分享')}
                 className="text-gray-400 hover:text-gray-600"
                 onClick={() => handleAction('share', kb)}
               />

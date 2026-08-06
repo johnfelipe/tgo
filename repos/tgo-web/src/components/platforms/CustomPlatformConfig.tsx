@@ -405,7 +405,7 @@ Content-Type: application/json
 {
   "message_id": "msg_123",
   "user": "third_party_user_123",
-  "content": "客服回复的消息内容",
+  "content": t('platforms.custom.replyContentPlaceholder', '客服回复的消息内容'),
   "timestamp": "2024-01-01T12:00:00Z"
 }`}
                 </code>
@@ -417,7 +417,7 @@ Content-Type: application/json
                 <ul className="list-disc list-inside text-xs text-gray-600 dark:text-gray-400 space-y-1">
                   <li><code className="bg-gray-100 dark:bg-gray-700 px-1 py-0.5 rounded font-mono dark:text-gray-300">message_id</code>: {t('platforms.custom.integration.messageIdDesc', '消息唯一标识')}</li>
                   <li><code className="bg-gray-100 dark:bg-gray-700 px-1 py-0.5 rounded font-mono dark:text-gray-300">user</code>: {t('platforms.custom.integration.callbackUserDesc', '第三方用户标识（与对话接口中的 user 字段对应）')}</li>
-                  <li><code className="bg-gray-100 dark:bg-gray-700 px-1 py-0.5 rounded font-mono dark:text-gray-300">content</code>: {t('platforms.custom.integration.contentDesc', '客服回复的消息内容')}</li>
+                  <li><code className="bg-gray-100 dark:bg-gray-700 px-1 py-0.5 rounded font-mono dark:text-gray-300">content</code>: {t('platforms.custom.integration.contentDesc', t('platforms.custom.replyContentPlaceholder', '客服回复的消息内容'))}</li>
                   <li><code className="bg-gray-100 dark:bg-gray-700 px-1 py-0.5 rounded font-mono dark:text-gray-300">timestamp</code>: {t('platforms.custom.integration.timestampDesc', '消息时间戳（ISO 8601 格式）')}</li>
                 </ul>
               </div>

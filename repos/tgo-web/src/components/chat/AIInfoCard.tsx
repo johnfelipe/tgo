@@ -1,5 +1,6 @@
 import React from 'react';
 import type { MessageAIInfo } from '@/types';
+import i18n from '@/i18n';
 
 interface AIInfoCardProps {
   aiInfo?: MessageAIInfo;
@@ -14,11 +15,11 @@ const AIInfoCard: React.FC<AIInfoCardProps> = ({ aiInfo }) => {
   const getDetailLabel = (key: string): string => {
     switch (key) {
       case 'status':
-        return '状态: ';
+        return i18n.t('chat.aiInfo.status', '状态: ');
       case 'product':
-        return '商品: ';
+        return i18n.t('chat.aiInfo.product', '商品: ');
       case 'tracking':
-        return '物流: ';
+        return i18n.t('chat.aiInfo.shipping', '物流: ');
       default:
         return '';
     }

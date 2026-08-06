@@ -112,7 +112,7 @@ const AgentStoreDetail: React.FC<AgentStoreDetailProps> = ({
         <section>
           <h3 className="text-xs font-black text-gray-400 uppercase tracking-[0.2em] mb-4">{t('modelDetail.intro', '员工介绍')}</h3>
           <p className="text-gray-600 dark:text-gray-400 leading-relaxed font-medium">
-            {description || '暂无详细描述'}
+            {description || t('agents.store.noDetailedDescription', '暂无详细描述')}
           </p>
         </section>
 
@@ -124,7 +124,7 @@ const AgentStoreDetail: React.FC<AgentStoreDetailProps> = ({
               className={`p-4 bg-gray-50 dark:bg-gray-800/50 rounded-2xl border border-gray-100 dark:border-gray-800 transition-all ${agent.model?.id ? 'cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-800 hover:border-indigo-200 dark:hover:border-indigo-900 shadow-sm hover:shadow-md' : ''}`}
             >
               <p className="text-[10px] font-black text-gray-400 uppercase tracking-widest mb-1">推荐模型</p>
-              <p className="font-bold text-gray-900 dark:text-gray-100">{agent.model?.title_zh || agent.model?.name || '通用模型'}</p>
+              <p className="font-bold text-gray-900 dark:text-gray-100">{agent.model?.title_zh || agent.model?.name || t('agents.store.generalModel', '通用模型')}</p>
             </div>
 
             <div className="space-y-3">

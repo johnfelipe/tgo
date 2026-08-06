@@ -74,7 +74,14 @@
     "yes": "Yes",
     "no": "No",
     "enabled": "Enabled",
-    "advancedOptions": "Advanced Options"
+    "advancedOptions": "Advanced Options",
+    "pleaseSelect": "Please select",
+    "verified": "Verified",
+    "processing": "Processing...",
+    "share": "Share",
+    "tool": "Tool",
+    "preview": "Preview",
+    "noOptions": "No options available"
   },
   "config": {
     "respondDirectly": "Respond Directly",
@@ -631,7 +638,8 @@
       "createModelOption": "Create",
       "confirmDeleteTitle": "Delete Provider",
       "confirmDeleteMsg": "Are you sure you want to delete this provider configuration? This action cannot be undone.",
-      "empty": "No providers configured yet. Click \"Get from Store\" or \"Custom Config\" to get started."
+      "empty": "No providers configured yet. Click \"Get from Store\" or \"Custom Config\" to get started.",
+      "addProviderOption": "+ Add provider"
     }
   },
   "about": {
@@ -976,7 +984,14 @@
         "default": "Enter API Key"
       },
       "cancel": "Cancel",
-      "save": "Save"
+      "save": "Save",
+      "apiKeyPlaceholder": "Enter API key"
+    },
+    "store": {
+      "confirmHire": "Confirm hire",
+      "noDetailedDescription": "No detailed description",
+      "generalModel": "General model",
+      "allAgents": "All agents"
     }
   },
   "team": {
@@ -1115,7 +1130,12 @@
       "searchVariables": "Search variables...",
       "noUpstreamVariables": "No upstream variables",
       "noMatchingVariables": "No matching variables",
-      "variableTip": "Select a variable to reference in current input."
+      "variableTip": "Select a variable to reference in current input.",
+      "triggers": "Triggers",
+      "aiCapabilities": "AI capabilities",
+      "logic": "Logic control",
+      "integrations": "External integrations",
+      "output": "Output"
     },
     "categories": {
       "trigger": "Trigger",
@@ -1379,7 +1399,10 @@
       "description": "Create your first AI workflow"
     },
     "noMatch": "No matching workflows found",
-    "noMatch.description": "Try adjusting your search criteria"
+    "noMatch.description": "Try adjusting your search criteria",
+    "config": {
+      "unlimited": "∞ Unlimited"
+    }
   },
   "ai": {
     "menu": {
@@ -1662,7 +1685,15 @@
         "lastUpdated": "Last Updated",
         "actions": "Actions"
       },
-      "loadFailedDesc": "An error occurred while fetching knowledge bases"
+      "loadFailedDesc": "An error occurred while fetching knowledge bases",
+      "filters": {
+        "allStatuses": "All statuses",
+        "recentlyUpdated": "Recently updated",
+        "popular": "Popular",
+        "mine": "Mine"
+      },
+      "searchPlaceholder": "Search knowledge bases...",
+      "createButton": "New knowledge base"
     },
     "empty": {
       "title": "No Knowledge Bases",
@@ -1748,6 +1779,17 @@
       "configPath": "Configuration Path",
       "configPathDesc": "Settings → Model Providers → Set Default Embedding Model",
       "goToConfig": "Go to Configuration"
+    },
+    "documents": {
+      "downloading": "Downloading...",
+      "downloadFile": "Download file",
+      "deleting": "Deleting...",
+      "deleteFile": "Delete file"
+    },
+    "status": {
+      "published": "Published",
+      "draft": "Draft",
+      "archived": "Archived"
     }
   },
   "channels": {
@@ -1923,7 +1965,13 @@
       "uploadSuccessTitle": "Upload successful",
       "uploadSuccessDesc": "Visitor avatar has been updated",
       "uploadFailedTitle": "Upload failed",
-      "uploadFailedDesc": "Upload failed"
+      "uploadFailedDesc": "Upload failed",
+      "crop": {
+        "title": "Crop image",
+        "canvasError": "Could not create the canvas context",
+        "adjustFirst": "Please adjust the crop area first",
+        "failed": "Cropping failed, please try again"
+      }
     },
     "customAttr": {
       "addButton": "Add Custom Attribute",
@@ -1985,7 +2033,8 @@
         "indigo": "Indigo",
         "purple": "Purple",
         "pink": "Pink",
-        "gray": "Gray"
+        "gray": "Gray",
+        "cyan": "Cyan"
       },
       "addSuccessTitle": "Added successfully",
       "addSuccessDesc": "Tag added",
@@ -2103,7 +2152,8 @@
       "connecting": "Connecting...",
       "connected": "Connected",
       "disconnected": "Disconnected",
-      "ai_typing": "AI typing..."
+      "ai_typing": "AI typing...",
+      "reconnect": "Reconnect"
     },
     "actions": {
       "refresh": "Refresh",
@@ -2192,7 +2242,8 @@
       "platformError": "Platform message send failed, please try again later",
       "wsNotConnected": "WebSocket is not connected, please check network",
       "wsFailed": "WebSocket send failed, please check network connection",
-      "failedLogPrefix": "Failed to send message:"
+      "failedLogPrefix": "Failed to send message:",
+      "aiAgentFailed": "Failed to send the AI agent message"
     },
     "search": {
       "locateFailedTitle": "Unable to locate message",
@@ -2205,7 +2256,8 @@
         "previewAria": "Preview image",
         "alt": "Image",
         "uploading": "Uploading",
-        "uploadFailed": "Upload failed"
+        "uploadFailed": "Upload failed",
+        "indexed": "Image {{index}}"
       },
       "file": {
         "aria": "File",
@@ -2325,6 +2377,24 @@
       "closed": "Conversation ended",
       "notMyVisitor": "This visitor is assigned to {{name}}",
       "otherAgent": "another agent"
+    },
+    "aiInfo": {
+      "status": "Status: ",
+      "product": "Product: ",
+      "shipping": "Shipping: "
+    },
+    "emoji": {
+      "categories": {
+        "smileys": "Emoji",
+        "animals": "Animals",
+        "food": "Food",
+        "activities": "Activities",
+        "travel": "Travel",
+        "objects": "Objects",
+        "symbols": "Symbols",
+        "flags": "Flags"
+      },
+      "insert": "Insert {{emoji}}"
     }
   },
   "tools": {
@@ -2436,7 +2506,10 @@
         "type": "Model Type",
         "documentation": "Provider API Docs",
         "loading": "Searching for the world's most advanced AI models..."
-      }
+      },
+      "pricePerCall": "¥{{price}}/call",
+      "pricePerCallLong": "¥{{price}} / call",
+      "allTools": "All tools"
     },
     "newTool": "New Tool",
     "selectModal": {
@@ -2532,7 +2605,10 @@
         "message": "Edit functionality for tool \"{{name}}\" is coming soon",
         "notFound": "Tool Not Found",
         "notFoundMessage": "Unable to find detailed information for this tool"
-      }
+      },
+      "notLinked": "No tool linked",
+      "emptyTitle": "No matching tools found",
+      "emptyHint": "Try adjusting the search keywords or choosing a different category"
     },
     "addToolModal": {
       "title": "Add MCP Tool",
@@ -2677,6 +2753,36 @@
         "number": "Please enter a valid number"
       },
       "save": "Save Configuration"
+    },
+    "customTool": {
+      "auth": {
+        "header": "Header",
+        "queryParam": "Query parameter",
+        "none": "None",
+        "autoDetected": "Auto-detected: {{source}}",
+        "headerWithPrefix": "Header ({{prefix}})",
+        "operationLevel": "operation-level",
+        "globalLevel": "global-level",
+        "autoConfigured": "Authentication configured automatically",
+        "detectedFromSpec": "{{authType}} authentication detected from the OpenAPI spec ({{source}})"
+      },
+      "templates": {
+        "weatherJson": "Weather (JSON)",
+        "petstoreYaml": "Pet store (YAML)",
+        "userManagement": "User management API (complex example)",
+        "apiAuth": "API authentication example (auto-detected)",
+        "blank": "Blank template"
+      },
+      "errors": {
+        "nameRequired": "Please enter the tool name",
+        "nameTooLong": "The tool name cannot exceed 50 characters",
+        "schemaRequired": "Please enter the schema configuration",
+        "createFailed": "An error occurred while creating the custom tool, please try again"
+      },
+      "custom": "Custom",
+      "namePlaceholder": "Enter the tool name",
+      "schemaPlaceholder": "Enter the OpenAPI schema configuration...",
+      "createdMessage": "Custom tool \"{{name}}\" created"
     }
   },
   "platforms": {
@@ -3519,7 +3625,8 @@
         "responseRequirement": "Response Requirement",
         "responseRequirementDesc": "Please ensure the callback URL is publicly accessible and returns HTTP 200 status code to indicate successful receipt.",
         "codeExamples": "Code Examples"
-      }
+      },
+      "replyContentPlaceholder": "Content of the agent reply message"
     },
     "aiSettings": {
       "title": "AI Settings",
@@ -3914,6 +4021,32 @@
         "urlRequired": "Please enter a GitHub directory URL",
         "urlFormat": "Please enter a valid GitHub URL, supports directory or file links, e.g.: https://github.com/owner/repo/tree/branch/path"
       }
+    }
+  },
+  "runtime": {
+    "chat": {
+      "imagePlaceholder": "[Image]",
+      "visitorWithId": "Visitor {{id}}"
+    },
+    "common": {
+      "disabled": "Disabled",
+      "enabled": "Enabled",
+      "noDescription": "No description"
+    },
+    "files": {
+      "unnamed": "Unnamed file"
+    },
+    "toast": {
+      "actionFailed": "Action failed",
+      "createFailed": "Create failed",
+      "createSuccess": "Created",
+      "uploadFailed": "Upload failed"
+    },
+    "tools": {
+      "category": {
+        "unknown": "Unknown category"
+      },
+      "unknown": "Unknown tool"
     }
   }
 }

@@ -74,16 +74,23 @@
     "yes": "是",
     "no": "否",
     "enabled": "已启用",
-    "advancedOptions": "高级选项"
+    "advancedOptions": "高级选项",
+    "pleaseSelect": "请选择",
+    "verified": "已验证",
+    "processing": "处理中...",
+    "share": "分享",
+    "tool": "工具",
+    "preview": "预览",
+    "noOptions": "暂无可用选项"
   },
   "config": {
     "respondDirectly": "直接响应",
     "respondDirectlyDesc": "跳过成员回答汇总，直接返回回答",
     "markdown": "Markdown 格式",
     "markdownDesc": "使用 Markdown 格式化输出内容",
-      "addDatetime": "添加日期时间",
-      "addDatetimeDesc": "在上下文中包含当前日期时间",
-      "numHistoryRuns": "历史会话轮数",
+    "addDatetime": "添加日期时间",
+    "addDatetimeDesc": "在上下文中包含当前日期时间",
+    "numHistoryRuns": "历史会话轮数",
     "toolCallLimit": "工具调用限制",
     "skillsEnabled": "启用技能",
     "skillsEnabledDesc": "允许 AI 员工自动发现并使用项目中的专业技能"
@@ -631,7 +638,8 @@
       "createModelOption": "创建",
       "confirmDeleteTitle": "删除提供商",
       "confirmDeleteMsg": "确定要删除该提供商配置吗？此操作不可撤销。",
-      "empty": "尚未配置任何模型提供商，点击右上角“从商店获取”或“自定义配置”开始。"
+      "empty": "尚未配置任何模型提供商，点击右上角“从商店获取”或“自定义配置”开始。",
+      "addProviderOption": "+ 添加供应商"
     }
   },
   "comingSoon": {
@@ -790,7 +798,13 @@
       "uploadSuccessTitle": "上传成功",
       "uploadSuccessDesc": "访客头像已更新",
       "uploadFailedTitle": "上传失败",
-      "uploadFailedDesc": "上传失败"
+      "uploadFailedDesc": "上传失败",
+      "crop": {
+        "title": "裁剪图片",
+        "canvasError": "无法创建画布上下文",
+        "adjustFirst": "请先调整裁剪区域",
+        "failed": "裁剪失败，请重试"
+      }
     },
     "customAttr": {
       "addButton": "添加自定义属性",
@@ -852,7 +866,8 @@
         "indigo": "靛蓝",
         "purple": "紫色",
         "pink": "粉色",
-        "gray": "灰色"
+        "gray": "灰色",
+        "cyan": "青色"
       },
       "addSuccessTitle": "添加成功",
       "addSuccessDesc": "已添加标签",
@@ -1303,7 +1318,14 @@
         "default": "输入 API Key"
       },
       "cancel": "取消",
-      "save": "保存"
+      "save": "保存",
+      "apiKeyPlaceholder": "输入 API Key"
+    },
+    "store": {
+      "confirmHire": "确认招聘",
+      "noDetailedDescription": "暂无详细描述",
+      "generalModel": "通用模型",
+      "allAgents": "全部员工"
     }
   },
   "team": {
@@ -1442,7 +1464,12 @@
       "searchVariables": "搜索变量...",
       "noUpstreamVariables": "无上游可用变量",
       "noMatchingVariables": "未找到匹配变量",
-      "variableTip": "选择变量以在当前输入中引用。"
+      "variableTip": "选择变量以在当前输入中引用。",
+      "triggers": "触发节点",
+      "aiCapabilities": "AI 能力",
+      "logic": "逻辑控制",
+      "integrations": "外部集成",
+      "output": "输出"
     },
     "categories": {
       "trigger": "触发节点",
@@ -1706,7 +1733,10 @@
       "description": "创建您的第一个AI工作流"
     },
     "noMatch": "未找到匹配的工作流",
-    "noMatch.description": "尝试调整搜索条件"
+    "noMatch.description": "尝试调整搜索条件",
+    "config": {
+      "unlimited": "∞ 无限制"
+    }
   },
   "platforms": {
     "list": {
@@ -2304,7 +2334,8 @@
         "responseRequirement": "响应要求",
         "responseRequirementDesc": "请确保回调 URL 可以从公网访问，并返回 HTTP 200 状态码以表示接收成功。",
         "codeExamples": "代码示例"
-      }
+      },
+      "replyContentPlaceholder": "客服回复的消息内容"
     },
     "wecom": {
       "label": "企业微信",
@@ -2855,7 +2886,15 @@
         "lastUpdated": "最近更新",
         "actions": "操作"
       },
-      "loadFailedDesc": "获取知识库列表时发生错误"
+      "loadFailedDesc": "获取知识库列表时发生错误",
+      "filters": {
+        "allStatuses": "全部状态",
+        "recentlyUpdated": "最近更新",
+        "popular": "热门",
+        "mine": "我的"
+      },
+      "searchPlaceholder": "搜索知识库...",
+      "createButton": "新建知识库"
     },
     "empty": {
       "title": "暂无知识库",
@@ -2941,6 +2980,17 @@
       "configPath": "配置路径",
       "configPathDesc": "设置 → 模型供应商 → 设置默认嵌入模型",
       "goToConfig": "前往配置"
+    },
+    "documents": {
+      "downloading": "下载中...",
+      "downloadFile": "下载文件",
+      "deleting": "删除中...",
+      "deleteFile": "删除文件"
+    },
+    "status": {
+      "published": "已发布",
+      "draft": "草稿",
+      "archived": "已归档"
     }
   },
   "channels": {
@@ -2979,7 +3029,8 @@
       "connecting": "连接中...",
       "connected": "已连接",
       "disconnected": "已断开",
-      "ai_typing": "AI 正在输入..."
+      "ai_typing": "AI 正在输入...",
+      "reconnect": "重新连接"
     },
     "actions": {
       "refresh": "刷新",
@@ -3068,7 +3119,8 @@
       "platformError": "平台消息发送失败，请稍后重试",
       "wsNotConnected": "WebSocket 未连接，请检查网络连接",
       "wsFailed": "WebSocket 发送失败，请检查网络连接",
-      "failedLogPrefix": "发送消息失败:"
+      "failedLogPrefix": "发送消息失败:",
+      "aiAgentFailed": "AI员工消息发送失败"
     },
     "search": {
       "locateFailedTitle": "未能定位消息",
@@ -3081,7 +3133,8 @@
         "previewAria": "预览图片",
         "alt": "图片",
         "uploading": "上传中",
-        "uploadFailed": "上传失败"
+        "uploadFailed": "上传失败",
+        "indexed": "图片{{index}}"
       },
       "file": {
         "aria": "文件",
@@ -3201,6 +3254,24 @@
           "richText": "WebSocket 未连接，无法发送富文本消息"
         }
       }
+    },
+    "aiInfo": {
+      "status": "状态: ",
+      "product": "商品: ",
+      "shipping": "物流: "
+    },
+    "emoji": {
+      "categories": {
+        "smileys": "表情",
+        "animals": "动物",
+        "food": "美食",
+        "activities": "活动",
+        "travel": "旅行",
+        "objects": "物品",
+        "symbols": "符号",
+        "flags": "旗帜"
+      },
+      "insert": "插入 {{emoji}}"
     }
   },
   "tools": {
@@ -3312,7 +3383,10 @@
         "type": "模型类型",
         "documentation": "厂商 API 文档",
         "loading": "正在搜寻全球最先进的 AI 模型..."
-      }
+      },
+      "pricePerCall": "¥{{price}}/次",
+      "pricePerCallLong": "¥{{price}} / 次",
+      "allTools": "全部工具"
     },
     "newTool": "新工具",
     "selectModal": {
@@ -3408,7 +3482,10 @@
         "message": "编辑工具 \"{{name}}\" 的功能即将推出",
         "notFound": "工具未找到",
         "notFoundMessage": "无法找到该工具的详细信息"
-      }
+      },
+      "notLinked": "未关联工具",
+      "emptyTitle": "未找到相关工具",
+      "emptyHint": "尝试调整搜索关键词或选择不同的分类"
     },
     "addToolModal": {
       "title": "添加 MCP 工具",
@@ -3553,6 +3630,36 @@
         "number": "请输入有效的数字"
       },
       "save": "保存配置"
+    },
+    "customTool": {
+      "auth": {
+        "header": "请求头",
+        "queryParam": "查询参数",
+        "none": "无",
+        "autoDetected": "自动检测: {{source}}",
+        "headerWithPrefix": "请求头 ({{prefix}})",
+        "operationLevel": "操作级别",
+        "globalLevel": "全局级别",
+        "autoConfigured": "鉴权自动配置",
+        "detectedFromSpec": "已从OpenAPI规范检测到{{authType}}鉴权 ({{source}})"
+      },
+      "templates": {
+        "weatherJson": "天气(JSON)",
+        "petstoreYaml": "宠物商店(YAML)",
+        "userManagement": "用户管理API (复杂示例)",
+        "apiAuth": "API鉴权示例 (自动检测)",
+        "blank": "空白模版"
+      },
+      "errors": {
+        "nameRequired": "请输入工具名称",
+        "nameTooLong": "工具名称不能超过50个字符",
+        "schemaRequired": "请输入Schema配置",
+        "createFailed": "创建自定义工具时发生错误，请重试"
+      },
+      "custom": "自定义",
+      "namePlaceholder": "输入工具名称",
+      "schemaPlaceholder": "输入OpenAPI Schema配置...",
+      "createdMessage": "自定义工具 \"{{name}}\" 已创建"
     }
   },
   "setup": {
@@ -3925,6 +4032,32 @@
         "urlRequired": "请输入 GitHub 目录地址",
         "urlFormat": "请输入有效的 GitHub 地址，支持目录或文件链接，如：https://github.com/owner/repo/tree/branch/path"
       }
+    }
+  },
+  "runtime": {
+    "chat": {
+      "imagePlaceholder": "[图片]",
+      "visitorWithId": "访客{{id}}"
+    },
+    "common": {
+      "disabled": "已禁用",
+      "enabled": "已启用",
+      "noDescription": "暂无描述"
+    },
+    "files": {
+      "unnamed": "未命名文件"
+    },
+    "toast": {
+      "actionFailed": "操作失败",
+      "createFailed": "创建失败",
+      "createSuccess": "创建成功",
+      "uploadFailed": "上传失败"
+    },
+    "tools": {
+      "category": {
+        "unknown": "未知分类"
+      },
+      "unknown": "未知工具"
     }
   }
 }

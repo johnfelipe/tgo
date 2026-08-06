@@ -76,7 +76,7 @@ const AiToolCardOptimized: React.FC<AiToolCardOptimizedProps> = ({
       onAction(actionType, tool);
     } catch (error) {
       console.error(`Action ${actionType} failed:`, error);
-      onShowToast?.('error', '操作失败', `执行 ${actionType} 操作时发生错误`);
+      onShowToast?.('error', i18n.t('runtime.toast.actionFailed', '操作失败'), i18n.t('tools.tools.actionFailed.message', { type: actionType, defaultValue: '执行 {{type}} 操作时发生错误' }));
     }
   };
 
