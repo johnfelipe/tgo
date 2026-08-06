@@ -2913,7 +2913,7 @@
     },
     "upload": {
       "title": "拖拽文件到此处或点击上传",
-      "supportedFormats": "支持 PDF, Word, Excel, PowerPoint, 文本文件, Markdown, HTML",
+      "supportedFormats": "支持 PDF, Word, Excel (.xlsx), CSV, 文本文件, Markdown, HTML",
       "selectFiles": "选择文件",
       "uploading": "上传中...",
       "uploadProgress": "上传进度",
